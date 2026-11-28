@@ -46,13 +46,13 @@ export default function Today() {
       <h2>1 · Ripasso misto <span className="muted small">richiamo attivo + ripetizione distanziata</span></h2>
       {reviewCount > 0 ? (
         <a className="card task" href="#/ripasso">
-          <div><b>{plan.due.length}</b> da ripassare oggi · <b>{plan.news.length}</b> nuovi quesiti dai moduli già iniziati</div>
+          <div><b>{plan.due.length}</b> da ripassare oggi · <b>{plan.news.length}</b> nuovi quesiti dalle lezioni già studiate</div>
           <div className="muted small">Circa {Math.round(reviewCount * 0.6)} minuti. Le aree sono mescolate apposta: allena a riconoscere quale regola applicare.</div>
           <span className="go">Inizia →</span>
         </a>
       ) : (
         <div className="card task done">
-          {s.items && Object.keys(s.items).length ? '✓ Nessun ripasso dovuto oggi. Ottimo.' : 'Il ripasso si attiva dopo la prima lezione: i quiz di un modulo entrano in rotazione quando inizi a studiarlo.'}
+          {s.items && Object.keys(s.items).length ? '✓ Nessun ripasso dovuto oggi. Ottimo.' : 'Il ripasso si attiva il giorno dopo la tua prima lezione di teoria: entrano solo i quesiti delle lezioni che hai già studiato.'}
           {doneToday.ans ? <span className="muted small"> · Oggi: {doneToday.ok}/{doneToday.ans} risposte corrette</span> : null}
         </div>
       )}
@@ -68,6 +68,18 @@ export default function Today() {
           </a>
         ))}
         {plan.lessonReviews.length > 4 && <p className="muted small">+ altre {plan.lessonReviews.length - 4} lezioni in coda (le trovi domani in cima).</p>}
+      </>}
+
+      {plan.maps.length > 0 && <>
+        <h2>Mappa di sintesi del modulo <span className="muted small">ora che conosci i contenuti</span></h2>
+        {plan.maps.map(x => (
+          <a key={x.mod} className="card task" href={`#/mappa/${x.mod}?sintesi`}>
+            <div className="tag" style={{ color: mod(x.mod)?.color }}>{mod(x.mod)?.short}</div>
+            <div><b>{mod(x.mod)?.title}: ricostruisci la mappa</b></div>
+            <div className="muted small">Hai studiato {x.read}/{x.total} lezioni. Prova a ricordare ogni nodo prima di scoprirlo: è il momento migliore per collegare tutto.</div>
+            <span className="go">Mettimi alla prova →</span>
+          </a>
+        ))}
       </>}
 
       <h2>{plan.lessonReviews.length ? '3' : '2'} · Teoria nuova</h2>

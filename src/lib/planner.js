@@ -26,10 +26,25 @@ export function curriculum(content) {
   return order.filter((id, i) => order.indexOf(id) === i && content.lessons.some(l => l.id === id));
 }
 
+// Lezioni che entrano nel ripasso: solo teoria dei moduli 1-7 (niente metodo, mappe, checklist).
+export const NO_REVIEW_KINDS = ['mappa', 'checklist', 'metodo'];
+export const isCoreMod = m => /^M[1-7]$/.test(m || '');
+export const isStudyLesson = l => !!l && isCoreMod(l.mod) && !NO_REVIEW_KINDS.includes(l.kind);
+
 export function unlockedModules(content, s) {
   const set = new Set();
-  content.lessons.forEach(l => { if (s.lessons[l.id]?.readAt) set.add(l.mod); });
+  content.lessons.forEach(l => { if (isStudyLesson(l) && s.lessons[l.id]?.readAt) set.add(l.mod); });
   return set;
+}
+
+// Un quesito/flashcard è "pronto" solo se la sua lezione è stata studiata.
+// fresh=true: per i nuovi serve che sia stata studiata almeno dal giorno prima (prima studi, poi richiami).
+export function itemReady(it, s, d = today(), fresh = false) {
+  if (it.lesson === 'metodo' || (it.mod && !isCoreMod(it.mod))) return false;
+  if (it.novita) return true;
+  if (!it.lesson) return false;
+  const r = s.lessons[it.lesson]?.readAt;
+  return !!r && (!fresh || r < d);
 }
 
 export function allItems(content, s) {
@@ -37,7 +52,21 @@ export function allItems(content, s) {
   const cards = content.cards.map(c => ({ ...c, type: 'card' }));
   const nov = (content.aggiornamenti?.items || []).concat(s.novitaLocal || [])
     .filter(n => n.flashcard?.f).map(n => ({ id: 'NV-' + (n.id || n.titolo), f: n.flashcard.f, b: n.flashcard.b, type: 'card', novita: true }));
-  return [...quiz, ...cards, ...nov];
+  return [...quiz, ...cards, ...nov].filter(it => it.lesson !== 'metodo');
+}
+
+// Mappe di sintesi: riproposte quando il modulo è (quasi) completato.
+export function mapReviews(content, s) {
+  const out = [];
+  for (const m of content.modules) {
+    if (!isCoreMod(m.id)) continue;
+    const study = content.lessons.filter(l => l.mod === m.id && isStudyLesson(l));
+    const read = study.filter(l => s.lessons[l.id]?.readAt).length;
+    if (!study.length || read / study.length < 0.8) continue;
+    if (s.mapFinal?.[m.id]) continue;
+    out.push({ mod: m.id, read, total: study.length });
+  }
+  return out;
 }
 
 // Coda del ripasso misto di oggi: dovuti + nuovi dai moduli sbloccati (interleaving)
@@ -45,12 +74,10 @@ export function reviewQueue(content, s, { limitNew } = {}) {
   const d = today();
   const unlocked = unlockedModules(content, s);
   const items = allItems(content, s);
-  const due = items.filter(it => isDue(s.items[it.id], d));
+  const due = items.filter(it => isDue(s.items[it.id], d) && itemReady(it, s, d));
   const introducedToday = s.days[d]?.newIntro || 0;
   const maxNew = Math.max(0, (limitNew ?? s.settings.quizNewPerDay) - introducedToday);
-  const fresh = items.filter(it => !s.items[it.id] && (it.type === 'card' || unlocked.has(it.mod)))
-    .filter(it => it.type !== 'card' || unlocked.size > 0)
-    .slice(0, 400);
+  const fresh = items.filter(it => !s.items[it.id] && itemReady(it, s, d, true)).slice(0, 400);
   // mescola i nuovi per modulo per avere interleaving
   const byMod = {};
   fresh.forEach(it => { const k = it.mod || 'card'; (byMod[k] = byMod[k] || []).push(it); });
@@ -83,7 +110,8 @@ export function todayPlan(content, s) {
   const pace = lessonPace(content, s);
   const doneToday = content.lessons.filter(l => s.lessons[l.id]?.readAt === d).length;
   const nextNew = order.filter(id => !s.lessons[id]?.readAt).slice(0, Math.max(0, pace.perDay - doneToday));
-  const lessonReviews = content.lessons.filter(l => s.lessons[l.id]?.next && s.lessons[l.id].next <= d && s.lessons[l.id].readAt !== d);
+  const lessonReviews = content.lessons.filter(l => isStudyLesson(l) && s.lessons[l.id]?.next && s.lessons[l.id].next <= d && s.lessons[l.id].readAt !== d);
+  const maps = mapReviews(content, s);
   const { due, news } = reviewQueue(content, s);
   const unlocked = unlockedModules(content, s);
   const lastScritto = s.scritto.length ? s.scritto[s.scritto.length - 1].date : null;
@@ -96,7 +124,7 @@ export function todayPlan(content, s) {
   if (coreUnlocked >= 2 && (!lastScritto || daysBetween(lastScritto, d) >= 7)) weekly.push({ kind: 'scritto', label: 'Un quesito della prova scritta (35 minuti)', why: 'Una volta a settimana: scrittura a tempo con le quattro mosse.' });
   if (coreUnlocked >= 3 && (!lastSim || daysBetween(lastSim, d) >= 14)) weekly.push({ kind: 'sim', label: 'Simulazione a tempo', why: 'Ogni due settimane: misura i progressi e abitua alla pressione del tempo.' });
   const minutes = Math.round((due.length + news.length) * 0.6 + nextNew.length * 25 + lessonReviews.length * 8);
-  return { pace, nextNew, lessonReviews, due, news, weekly, minutes, studyDay, order };
+  return { pace, nextNew, lessonReviews, maps, due, news, weekly, minutes, studyDay, order };
 }
 
 export function areaStats(content, s) {

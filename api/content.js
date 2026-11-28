@@ -20,7 +20,9 @@ function load() {
     const alias = JSON.parse(fs.readFileSync(path.join(dir, 'estese', '_alias.json'), 'utf8'));
     for (const [a, t] of Object.entries(alias)) if (ext[t] && !ext[a]) ext[a] = ext[t];
   } catch {}
-  cache = { ...content, aggiornamenti: agg, ext };
+  let mappe = {};
+  try { mappe = JSON.parse(fs.readFileSync(path.join(dir, 'mappe.json'), 'utf8')); } catch {}
+  cache = { ...content, aggiornamenti: agg, ext, mappe };
   return cache;
 }
 

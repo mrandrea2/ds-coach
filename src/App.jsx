@@ -13,6 +13,7 @@ import Coach from './pages/Coach.jsx';
 import Novita from './pages/Novita.jsx';
 import Progressi from './pages/Progressi.jsx';
 import Impostazioni from './pages/Impostazioni.jsx';
+import { MappaPage } from './components/MappaVisiva.jsx';
 
 const Ctx = createContext(null);
 export const useContent = () => useContext(Ctx);
@@ -75,6 +76,7 @@ export default function App() {
   switch (p1) {
     case '': case undefined: page = <Today />; break;
     case 'percorso': page = <Percorso mod={p2} />; break;
+    case 'mappa': page = <MappaPage key={p2 + query} mod={p2} flag={query} />; break;
     case 'lezione': page = <Lezione key={p2 + query} id={p2} flag={query} />; break;
     case 'allenamento': page = <Allenamento />; break;
     case 'ripasso': page = <Ripasso />; break;

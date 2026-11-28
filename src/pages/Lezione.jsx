@@ -5,6 +5,8 @@ import { useStore, update, logDay } from '../lib/store.js';
 import { scheduleLesson, schedule } from '../lib/srs.js';
 import { today, shuffle, itDate } from '../lib/util.js';
 import { Md, useCoach, Spinner, QuizCard } from '../components.jsx';
+import { isStudyLesson } from '../lib/planner.js';
+import MappaVisiva from '../components/MappaVisiva.jsx';
 
 function schemaFrom(ext) {
   if (!ext) return '';
@@ -46,9 +48,12 @@ export default function Lezione({ id, flag }) {
   const next = content.lessons[idx + 1];
   const quizPool = useMemo(() => {
     if (!m) return [];
-    const pool = [...content.quiz, ...(s.genQuiz || [])].filter(q => q.lesson === id || m.areas.includes(q.area));
-    const own = pool.filter(q => q.lesson === id);
-    return [...own, ...shuffle(pool.filter(q => q.lesson !== id))].slice(0, 5);
+    if (!isStudyLesson(l)) return [];
+    const pool = [...content.quiz, ...(s.genQuiz || [])];
+    const own = shuffle(pool.filter(q => q.lesson === id));
+    const readSame = new Set(content.lessons.filter(x => x.mod === l.mod && x.id !== id && s.lessons[x.id]?.readAt && isStudyLesson(x)).map(x => x.id));
+    const others = shuffle(pool.filter(q => readSame.has(q.lesson)));
+    return [...own.slice(0, 4), ...others].slice(0, 5);
   }, [id]);
 
   if (!l) return <p>Lezione non trovata. <a href="#/percorso">Torna al percorso</a></p>;
@@ -86,11 +91,17 @@ export default function Lezione({ id, flag }) {
     if (r) setAnswer(r.text);
   };
 
-  const finishRead = () => { setPhase('recall'); setShowLesson(false); window.scrollTo(0, 0); };
+  const noRecall = !isStudyLesson(l);
+  const markRead = () => {
+    update(x => { const prev = x.lessons[id] || {}; x.lessons[id] = { ...prev, readAt: prev.readAt || today(), next: null }; });
+    logDay(d => { if (!st?.readAt) d.lessons++; });
+    setPhase('end'); setShowLesson(false); window.scrollTo(0, 0);
+  };
+  const finishRead = () => { if (noRecall) return markRead(); setPhase('recall'); setShowLesson(false); window.scrollTo(0, 0); };
   const rate = rating => {
     update(x => {
       const prev = x.lessons[id] || {};
-      const nx = scheduleLesson(prev, rating);
+      const nx = isStudyLesson(l) ? scheduleLesson(prev, rating) : { ...prev, next: null };
       if (!prev.readAt) nx.readAt = today();
       nx.recall = recall.slice(0, 2000);
       x.lessons[id] = nx;
@@ -112,7 +123,15 @@ export default function Lezione({ id, flag }) {
       <a href={`#/percorso/${l.mod}`} className="back">← {m?.title}</a>
       <div className="tag" style={{ color: m?.color }}>{m?.short} · {l.kind}</div>
       <h1>{l.title}</h1>
-      {st?.readAt && <p className="small muted">Studiata il {itDate(st.readAt)} · prossimo richiamo {itDate(st.next)} · ripassi fatti: {(st.reviews || []).length}</p>}
+      {st?.readAt && (noRecall
+        ? <p className="small muted">Letta il {itDate(st.readAt)} · non entra nel ripasso</p>
+        : <p className="small muted">Studiata il {itDate(st.readAt)} · prossimo richiamo {itDate(st.next)} · ripassi fatti: {(st.reviews || []).length}</p>)}
+      {l.kind === 'mappa' && content.mappe?.[l.mod] && phase === 'read' && (
+        <div className="card soft mapintro">
+          <p className="small"><b>È una mappa d'orientamento, non da memorizzare.</b> Ti serve solo a vedere la struttura del modulo: i dettagli li fisserai lezione per lezione, e il ripasso ti chiederà solo ciò che hai già studiato. A fine modulo te la riproporrò come prova di sintesi.</p>
+          <MappaVisiva mod={l.mod} compact />
+        </div>
+      )}
 
       {phase === 'recall' && (
         <div className="card recall">
@@ -144,7 +163,9 @@ export default function Lezione({ id, flag }) {
         <div className="card done-box">
           <h3>✓ Fatto</h3>
           {quizPool.length > 0 && !reviewMode && <p>Quiz: {score}/{quizPool.length}. Gli errori torneranno domani nel ripasso misto.</p>}
-          <p className="small muted">Prossimo richiamo di questa lezione: {itDate(s.lessons[id]?.next)}. Concediti 5 minuti di pausa senza schermo.</p>
+          {noRecall
+            ? <p className="small muted">{l.kind === 'mappa' ? 'Ora hai la struttura: parti dalla prima lezione del modulo.' : 'Segnata come letta. Non entra nel ripasso.'}</p>
+            : <p className="small muted">Prossimo richiamo di questa lezione: {itDate(s.lessons[id]?.next)}. Concediti 5 minuti di pausa senza schermo.</p>}
           <div className="row">
             <button className="btn primary" onClick={() => go('/')}>Torna a Oggi</button>
             {next && next.mod === l.mod && <a className="btn" href={`#/lezione/${next.id}`}>Lezione successiva →</a>}
@@ -203,7 +224,7 @@ export default function Lezione({ id, flag }) {
 
           {phase === 'read' && (
             <div className="sticky-end">
-              <button className="btn primary big" onClick={finishRead}>{st?.readAt ? 'Richiamo e ripasso' : 'Ho letto: passo al richiamo →'}</button>
+              <button className="btn primary big" onClick={finishRead}>{noRecall ? (st?.readAt ? 'Fatto' : 'Ho letto ✓') : st?.readAt ? 'Richiamo e ripasso' : 'Ho letto: passo al richiamo →'}</button>
             </div>
           )}
         </>

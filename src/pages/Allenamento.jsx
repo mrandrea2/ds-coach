@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { useContent } from '../App.jsx';
 import { useStore, update, logDay, getState } from '../lib/store.js';
 import { schedule } from '../lib/srs.js';
-import { reviewQueue, allItems } from '../lib/planner.js';
+import { reviewQueue, allItems, itemReady } from '../lib/planner.js';
 import { shuffle, today } from '../lib/util.js';
 import { QuizCard, FlashCard, Empty, Bar } from '../components.jsx';
 
@@ -64,9 +64,9 @@ export function Flashcards() {
   const content = useContent();
   const s = useStore();
   const items = useMemo(() => {
-    const cards = allItems(content, s).filter(x => x.type === 'card');
+    const cards = allItems(content, s).filter(x => x.type === 'card' && itemReady(x, s));
     const due = cards.filter(c => s.items[c.id]?.due <= today());
-    const fresh = cards.filter(c => !s.items[c.id]);
+    const fresh = cards.filter(c => !s.items[c.id] && itemReady(c, s, today(), true));
     return shuffle([...due, ...fresh.slice(0, 15)]);
   }, []);
   return <Session items={items} title="Flashcard" subtitle="Numeri, date, organi: ideale la sera, 10 minuti prima di dormire." />;
@@ -76,17 +76,18 @@ export function QuizArea({ area }) {
   const content = useContent();
   const s = useStore();
   const items = useMemo(() => {
-    const pool = allItems(content, s).filter(q => q.type === 'quiz' && String(q.area) === String(area));
+    // solo quesiti di lezioni già studiate
+    const pool = allItems(content, s).filter(q => q.type === 'quiz' && String(q.area) === String(area) && itemReady(q, s));
     // priorità a mai visti e sbagliati
     const score = q => { const r = s.items[q.id]; if (!r) return 1; const last = r.h[r.h.length - 1]; return last === 0 ? 2 : r.due <= today() ? 1.5 : 0; };
     return shuffle(pool).sort((a, b) => score(b) - score(a)).slice(0, 15);
   }, [area]);
-  return <Session items={items} title={`Quiz · ${content.areas[area]}`} subtitle="15 quesiti: prima quelli sbagliati e mai visti." />;
+  return <Session items={items} title={`Quiz · ${content.areas[area]}`} subtitle="Solo dalle lezioni che hai già studiato: prima i quesiti sbagliati e mai visti." />;
 }
 
 export function Errori() {
   const content = useContent();
   const s = useStore();
-  const items = useMemo(() => shuffle(allItems(content, s).filter(it => { const r = s.items[it.id]; return r && (r.h[r.h.length - 1] === 0 || r.lapses >= 2); })).slice(0, 30), []);
+  const items = useMemo(() => shuffle(allItems(content, s).filter(it => { const r = s.items[it.id]; return r && itemReady(it, s) && (r.h[r.h.length - 1] === 0 || r.lapses >= 2); })).slice(0, 30), []);
   return <Session items={items} title="I miei errori" subtitle="Quesiti sbagliati di recente o più volte." />;
 }

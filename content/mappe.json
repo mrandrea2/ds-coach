@@ -1,0 +1,279 @@
+{
+  "M1": {
+    "center": "Ordinamenti e riforme",
+    "sub": "Come è costruito il sistema e come cambia",
+    "branches": [
+      { "id": "cost", "label": "Costituzione e fonti", "lessons": ["M1-01", "M1-02"], "nodes": [
+        { "t": "Artt. 33-34", "d": "Libertà di insegnamento; norme generali e scuole statali; scuola aperta a tutti; capaci e meritevoli", "lesson": "M1-01" },
+        { "t": "Art. 117", "d": "Stato: norme generali e LEP. Regioni: concorrente sull'istruzione, esclusiva sull'IeFP (L. cost. 3/2001)", "lesson": "M1-01" },
+        { "t": "L. 59/1997 · DPR 275/1999", "d": "Autonomia delle istituzioni scolastiche (art. 21) e suo regolamento", "lesson": "M1-02" },
+        { "t": "L. 62/2000", "d": "Sistema nazionale di istruzione: statali + paritarie", "lesson": "M1-02" }
+      ]},
+      { "id": "arch", "label": "Architettura del sistema", "lessons": ["M1-02", "M1-14", "M1-10"], "nodes": [
+        { "t": "Sistema 0-6", "d": "D.lgs. 65/2017: nidi + infanzia, poli per l'infanzia", "lesson": "M1-02" },
+        { "t": "Primo ciclo", "d": "DPR 89/2009: primaria 27-40 h, secondaria I grado 30 h (prolungato 36-40)", "lesson": "M1-14" },
+        { "t": "Secondo ciclo", "d": "Licei, tecnici, professionali (DPR 87-88-89/2010; D.lgs. 61/2017), IeFP regionale", "lesson": "M1-14" },
+        { "t": "Adulti e paritarie", "d": "CPIA (DPR 263/2012); paritarie L. 62/2000", "lesson": "M1-10" }
+      ]},
+      { "id": "obb", "label": "Obbligo e certificazioni", "lessons": ["M1-03"], "nodes": [
+        { "t": "Obbligo 10 anni", "d": "6-16 anni (L. 296/2006); diritto-dovere fino a 18 o alla qualifica", "lesson": "M1-03" },
+        { "t": "Certificazione", "d": "Fine primaria, primo ciclo, obbligo (D.M. 14/2024)", "lesson": "M1-03" },
+        { "t": "Art. 570-ter c.p.", "d": "Inosservanza dell'obbligo: reato dopo l'ammonimento (D.L. 123/2023)", "lesson": "M1-03" }
+      ]},
+      { "id": "l107", "label": "La L. 107/2015", "lessons": ["M1-04", "M1-13"], "nodes": [
+        { "t": "c. 14", "d": "PTOF triennale: Collegio elabora su indirizzi del DS, CdI approva", "lesson": "M1-04" },
+        { "t": "cc. 78-83", "d": "Compiti del DS; staff fino al 10% dei docenti", "lesson": "M1-04" },
+        { "t": "c. 124", "d": "Formazione obbligatoria, permanente e strutturale", "lesson": "M1-04" },
+        { "t": "cc. 180-181", "d": "Deleghe: 8 decreti attuativi del 2017", "lesson": "M1-13" }
+      ]},
+      { "id": "esami", "label": "Esami di Stato", "lessons": ["M1-05"], "nodes": [
+        { "t": "Ammissione", "d": "Frequenza 3/4, INVALSI, formazione scuola-lavoro, condotta almeno 6", "lesson": "M1-05" },
+        { "t": "Prove", "d": "Prima, seconda, colloquio sulle 4 discipline indicate dal decreto annuale", "lesson": "M1-05" },
+        { "t": "Punteggio", "d": "Credito max 40 + 20 + 20 + 20", "lesson": "M1-05" }
+      ]},
+      { "id": "rif", "label": "Riforme e governance", "lessons": ["M1-06", "M1-07", "M1-08", "M1-11"], "nodes": [
+        { "t": "L. 150/2024", "d": "Condotta, giudizi sintetici nella primaria", "lesson": "M1-06" },
+        { "t": "Filiera 4+2", "d": "L. 121/2024: tecnici e professionali in 4 anni + ITS", "lesson": "M1-06" },
+        { "t": "Orientamento", "d": "D.M. 328/2022: 30 ore, tutor, orientatore, E-Portfolio", "lesson": "M1-06" },
+        { "t": "MIM e USR", "d": "Ministero, Uffici scolastici regionali, CSPI", "lesson": "M1-07" },
+        { "t": "Calendario e iscrizioni", "d": "Regioni fissano il calendario; iscrizioni on line; libri di testo", "lesson": "M1-08" }
+      ]}
+    ]
+  },
+  "M2": {
+    "center": "Autonomia, PTOF e valutazione",
+    "sub": "Dalle regole dell'autonomia al ciclo del miglioramento",
+    "branches": [
+      { "id": "aut", "label": "Autonomia (DPR 275/1999)", "lessons": ["M2-01", "M2-10"], "nodes": [
+        { "t": "Art. 4", "d": "Autonomia didattica: gruppi, unità orarie, percorsi individualizzati", "lesson": "M2-01" },
+        { "t": "Art. 5", "d": "Autonomia organizzativa: calendario, orario, modularità", "lesson": "M2-01" },
+        { "t": "Art. 6", "d": "Ricerca, sperimentazione e sviluppo", "lesson": "M2-01" },
+        { "t": "Art. 7", "d": "Reti di scuole", "lesson": "M2-10" },
+        { "t": "Art. 8", "d": "Curricolo: quota nazionale + quota di autonomia (20%)", "lesson": "M2-10" }
+      ]},
+      { "id": "ptof", "label": "PTOF", "lessons": ["M2-02"], "nodes": [
+        { "t": "Chi fa cosa", "d": "DS indirizzi → Collegio elabora → CdI approva", "lesson": "M2-02" },
+        { "t": "Quando", "d": "Triennale, rivedibile entro ottobre", "lesson": "M2-02" },
+        { "t": "Contenuti", "d": "Offerta formativa, organizzazione, fabbisogni, formazione, inclusione", "lesson": "M2-02" }
+      ]},
+      { "id": "snv", "label": "SNV: RAV, PdM, RS", "lessons": ["M2-03", "M2-09", "M2-11"], "nodes": [
+        { "t": "DPR 80/2013", "d": "INVALSI, INDIRE, contingente ispettivo", "lesson": "M2-03" },
+        { "t": "4 fasi (art. 6)", "d": "Autovalutazione, valutazione esterna, miglioramento, rendicontazione", "lesson": "M2-11" },
+        { "t": "RAV", "d": "Contesto, esiti, processi; priorità e traguardi", "lesson": "M2-11" },
+        { "t": "PdM", "d": "Obiettivi di processo coerenti con le priorità", "lesson": "M2-09" }
+      ]},
+      { "id": "val", "label": "Valutazione apprendimenti", "lessons": ["M2-04", "M2-06"], "nodes": [
+        { "t": "D.lgs. 62/2017", "d": "Finalità formativa; modificato da L. 150/2024", "lesson": "M2-04" },
+        { "t": "Primaria", "d": "Giudizi sintetici da ottimo a gravemente insufficiente", "lesson": "M2-04" },
+        { "t": "INVALSI", "d": "Classi II e V primaria, III media, II e V superiore", "lesson": "M2-04" },
+        { "t": "Competenze", "d": "Certificazione con i modelli del D.M. 14/2024", "lesson": "M2-06" }
+      ]},
+      { "id": "org", "label": "Reti e organico", "lessons": ["M2-05"], "nodes": [
+        { "t": "Organico dell'autonomia", "d": "Posti comuni, sostegno, potenziamento (c. 5 L. 107)", "lesson": "M2-05" },
+        { "t": "Reti", "d": "Di ambito e di scopo (cc. 70-72)", "lesson": "M2-05" },
+        { "t": "Flessibilità", "d": "Classi aperte, gruppi di livello, compattazione", "lesson": "M2-05" }
+      ]},
+      { "id": "ds", "label": "Valutare DS e sistema", "lessons": ["M2-07", "M2-08"], "nodes": [
+        { "t": "Valutazione DS", "d": "Obiettivi, portfolio, nucleo; c. 93 L. 107", "lesson": "M2-07" },
+        { "t": "Indagini internazionali", "d": "PISA, TALIS (OCSE); PIRLS, TIMSS (IEA)", "lesson": "M2-08" }
+      ]}
+    ]
+  },
+  "M3": {
+    "center": "Organizzazioni e ambienti di apprendimento",
+    "sub": "Guidare persone, cultura e didattica",
+    "branches": [
+      { "id": "org", "label": "La scuola come organizzazione", "lessons": ["M3-01", "M3-10"], "nodes": [
+        { "t": "Weick", "d": "Sistema a legami deboli", "lesson": "M3-01" },
+        { "t": "Mintzberg", "d": "Burocrazia professionale", "lesson": "M3-01" },
+        { "t": "Senge", "d": "Organizzazione che apprende: 5 discipline", "lesson": "M3-10" },
+        { "t": "Kotter · Lewin", "d": "Gestire il cambiamento: 8 passi; scongelare-cambiare-ricongelare", "lesson": "M3-10" }
+      ]},
+      { "id": "lead", "label": "Leadership", "lessons": ["M3-02", "M3-12", "M3-14"], "nodes": [
+        { "t": "Art. 25 D.lgs. 165", "d": "Gestione unitaria, responsabilità dei risultati, delega (c. 5)", "lesson": "M3-12" },
+        { "t": "Trasformazionale", "d": "Burns, Bass: le 4 I", "lesson": "M3-02" },
+        { "t": "Distribuita", "d": "Spillane, Harris; staff fino al 10% (c. 83)", "lesson": "M3-12" },
+        { "t": "Middle management", "d": "Figure di sistema come leva del miglioramento", "lesson": "M3-14" }
+      ]},
+      { "id": "pers", "label": "Persone e clima", "lessons": ["M3-03", "M3-06"], "nodes": [
+        { "t": "Motivazione", "d": "Maslow, Herzberg, autodeterminazione", "lesson": "M3-03" },
+        { "t": "Conflitto", "d": "Thomas-Kilmann: 5 stili", "lesson": "M3-03" },
+        { "t": "Cultura", "d": "Schein: artefatti, valori, assunti", "lesson": "M3-06" },
+        { "t": "Benessere", "d": "Stress lavoro-correlato, burnout, clima", "lesson": "M3-06" }
+      ]},
+      { "id": "incl", "label": "Inclusione", "lessons": ["M3-04", "M3-11", "M3-07"], "nodes": [
+        { "t": "L. 104/1992", "d": "Legge quadro sulla disabilità", "lesson": "M3-04" },
+        { "t": "D.lgs. 66/2017", "d": "Profilo di funzionamento, PEI su base ICF", "lesson": "M3-11" },
+        { "t": "GLO · GLI", "d": "GLO approva il PEI; GLI supporta il Collegio", "lesson": "M3-11" },
+        { "t": "L. 170/2010", "d": "DSA e PDP; BES (Direttiva 2012)", "lesson": "M3-04" },
+        { "t": "Personalizzare", "d": "UDL, individualizzazione e personalizzazione", "lesson": "M3-07" }
+      ]},
+      { "id": "inn", "label": "Innovazione", "lessons": ["M3-05", "M3-09"], "nodes": [
+        { "t": "PNSD · Scuola 4.0", "d": "Ambienti digitali, PNRR", "lesson": "M3-05" },
+        { "t": "IA a scuola", "d": "D.M. 166/2025, AI Act: ciclo in 5 fasi", "lesson": "M3-05" },
+        { "t": "Metodologie attive", "d": "Cooperative learning, flipped, debate, CLIL", "lesson": "M3-09" },
+        { "t": "Spazi", "d": "Modello 1+4, DADA, Avanguardie educative", "lesson": "M3-09" }
+      ]},
+      { "id": "or", "label": "Orientamento e famiglie", "lessons": ["M3-08"], "nodes": [
+        { "t": "D.M. 328/2022", "d": "30 ore, tutor, orientatore, E-Portfolio, capolavoro", "lesson": "M3-08" },
+        { "t": "Formazione scuola-lavoro", "d": "Ex PCTO: 90 / 150 / 210 ore (D.L. 127/2025)", "lesson": "M3-08" },
+        { "t": "Patto di corresponsabilità", "d": "Si firma all'iscrizione (DPR 235/2007)", "lesson": "M3-08" }
+      ]}
+    ]
+  },
+  "M4": {
+    "center": "Gestione del personale",
+    "sub": "Regole, persone, relazioni, sicurezza",
+    "branches": [
+      { "id": "fonti", "label": "Fonti e stato giuridico", "lessons": ["M4-01", "M4-02", "M4-10"], "nodes": [
+        { "t": "D.lgs. 165/2001", "d": "Privatizzazione: poteri del privato datore (art. 5 c. 2)", "lesson": "M4-01" },
+        { "t": "CCNL", "d": "2007, 2018, 2024: comunità educante, ordinamento ATA", "lesson": "M4-01" },
+        { "t": "Orario docenti", "d": "25 / 22+2 / 18; 40 + 40 ore funzionali", "lesson": "M4-02" },
+        { "t": "Assenze", "d": "Ferie 32 (30) + 4; comporto 18 mesi; L. 104: 3 giorni", "lesson": "M4-10" }
+      ]},
+      { "id": "recl", "label": "Reclutamento e formazione", "lessons": ["M4-03"], "nodes": [
+        { "t": "60 CFU", "d": "Abilitazione, poi concorso annuale", "lesson": "M4-03" },
+        { "t": "Anno di prova", "d": "180/120 giorni, tutor, test finale, decide il DS", "lesson": "M4-03" },
+        { "t": "Formazione", "d": "c. 124; FOVI per le figure di sistema (art. 16-ter)", "lesson": "M4-03" }
+      ]},
+      { "id": "oc", "label": "Organi collegiali", "lessons": ["M4-04", "M4-13"], "nodes": [
+        { "t": "Collegio", "d": "Elabora il PTOF; presieduto dal DS", "lesson": "M4-04" },
+        { "t": "Consiglio di istituto", "d": "14 o 19 membri, presidente genitore, approva PTOF e bilancio", "lesson": "M4-13" },
+        { "t": "Giunta", "d": "Propone il programma annuale; la presiede il DS", "lesson": "M4-13" },
+        { "t": "Comitato di valutazione", "d": "3 anni; parere sull'anno di prova", "lesson": "M4-13" }
+      ]},
+      { "id": "ata", "label": "ATA e DSGA", "lessons": ["M4-05", "M4-12"], "nodes": [
+        { "t": "4 aree", "d": "Collaboratori, operatori, assistenti, funzionari EQ", "lesson": "M4-05" },
+        { "t": "DSGA", "d": "Autonomia operativa; direttive di massima del DS", "lesson": "M4-12" },
+        { "t": "Piano delle attività", "d": "Proposto dal DSGA, adottato dal DS", "lesson": "M4-05" }
+      ]},
+      { "id": "disc", "label": "Disciplina e sindacati", "lessons": ["M4-06", "M4-14", "M4-07", "M4-11"], "nodes": [
+        { "t": "Competenza DS", "d": "Fino a 10 giorni di sospensione; oltre l'UPD", "lesson": "M4-14" },
+        { "t": "Termini", "d": "30 contestazione · 20 preavviso · 120 conclusione", "lesson": "M4-14" },
+        { "t": "Relazioni sindacali", "d": "Informazione, confronto, contrattazione", "lesson": "M4-07" },
+        { "t": "Sciopero", "d": "Preavviso 10 giorni; famiglie 5 giorni prima", "lesson": "M4-07" },
+        { "t": "FMOF", "d": "Contratto integrativo, revisori, pubblicazione", "lesson": "M4-11" }
+      ]},
+      { "id": "sic", "label": "Sicurezza e privacy", "lessons": ["M4-08", "M4-15", "M4-09"], "nodes": [
+        { "t": "Indelegabili", "d": "DVR e nomina del RSPP (art. 17)", "lesson": "M4-08" },
+        { "t": "Ente proprietario", "d": "Interventi strutturali; il DS segnala (art. 18 c. 3)", "lesson": "M4-15" },
+        { "t": "GDPR", "d": "Titolare la scuola, DPO obbligatorio, data breach 72 ore", "lesson": "M4-09" }
+      ]}
+    ]
+  },
+  "M5": {
+    "center": "Diritto per il dirigente",
+    "sub": "Civile, amministrativo, penale, giurisdizioni",
+    "branches": [
+      { "id": "obbl", "label": "Obbligazioni e contratti", "lessons": ["M5-01"], "nodes": [
+        { "t": "Art. 1218", "d": "Inadempimento: il debitore prova la causa non imputabile", "lesson": "M5-01" },
+        { "t": "Art. 1229", "d": "Nulli gli esoneri per dolo o colpa grave", "lesson": "M5-01" },
+        { "t": "Prescrizione", "d": "10 anni ordinaria, 5 anni illecito", "lesson": "M5-01" }
+      ]},
+      { "id": "civ", "label": "Responsabilità civile", "lessons": ["M5-02", "M5-11"], "nodes": [
+        { "t": "Autolesione", "d": "Contrattuale (Cass. SS.UU. 9346/2002)", "lesson": "M5-02" },
+        { "t": "Art. 2048", "d": "Danno a terzi: presunzione di colpa del docente", "lesson": "M5-02" },
+        { "t": "Art. 61 L. 312/1980", "d": "Si cita il Ministero; rivalsa solo per dolo o colpa grave", "lesson": "M5-11" },
+        { "t": "Uscita autonoma", "d": "Sotto i 14 anni con autorizzazione (art. 19-bis D.L. 148/2017)", "lesson": "M5-11" }
+      ]},
+      { "id": "amm", "label": "L. 241/1990", "lessons": ["M5-03", "M5-12", "M5-08"], "nodes": [
+        { "t": "Termine", "d": "30 giorni (90/180)", "lesson": "M5-12" },
+        { "t": "Partecipazione", "d": "Avvio (art. 7), preavviso di rigetto 10 giorni (art. 10-bis)", "lesson": "M5-03" },
+        { "t": "Vizi", "d": "Nullità (21-septies), annullabilità (21-octies)", "lesson": "M5-03" },
+        { "t": "Autotutela", "d": "Revoca ex nunc; annullamento d'ufficio entro 12 mesi", "lesson": "M5-12" },
+        { "t": "Accesso", "d": "30 giorni, silenzio-rigetto, ricorso 30 giorni", "lesson": "M5-12" }
+      ]},
+      { "id": "giur", "label": "Giudici e ricorsi", "lessons": ["M5-04", "M5-07"], "nodes": [
+        { "t": "TAR", "d": "60 giorni; straordinario al PdR 120 giorni", "lesson": "M5-04" },
+        { "t": "Giudice del lavoro", "d": "Rapporto di lavoro (art. 63 D.lgs. 165)", "lesson": "M5-04" },
+        { "t": "Avvocatura dello Stato", "d": "Patrocinio obbligatorio; il DS redige il rapporto", "lesson": "M5-04" },
+        { "t": "Sentenze chiave", "d": "C. cost. 215/1987, 80/2010; SS.UU. 25011/2014", "lesson": "M5-07" }
+      ]},
+      { "id": "pen", "label": "Diritto penale", "lessons": ["M5-05"], "nodes": [
+        { "t": "Pubblico ufficiale", "d": "DS, DSGA, docenti (art. 357 c.p.)", "lesson": "M5-05" },
+        { "t": "Denuncia", "d": "Art. 331 c.p.p.: il docente riferisce al DS", "lesson": "M5-05" },
+        { "t": "Abuso d'ufficio", "d": "Abrogato dalla L. 114/2024", "lesson": "M5-05" }
+      ]},
+      { "id": "trasp", "label": "Trasparenza e responsabilità", "lessons": ["M5-06", "M5-10", "M5-09"], "nodes": [
+        { "t": "L. 190/2012", "d": "RPCT per le scuole: Direttore USR", "lesson": "M5-06" },
+        { "t": "Tre accessi", "d": "Documentale, civico semplice, civico generalizzato", "lesson": "M5-06" },
+        { "t": "5 responsabilità", "d": "Civile, penale, erariale, disciplinare, dirigenziale", "lesson": "M5-10" },
+        { "t": "Contratti pubblici", "d": "D.lgs. 36/2023: affidamento diretto < 140.000 €", "lesson": "M5-09" }
+      ]}
+    ]
+  },
+  "M6": {
+    "center": "Contabilità e gestione finanziaria",
+    "sub": "Il ciclo delle risorse al servizio del PTOF",
+    "branches": [
+      { "id": "pub", "label": "Contabilità pubblica", "lessons": ["M6-01", "M6-90"], "nodes": [
+        { "t": "Art. 81 Cost.", "d": "Equilibrio di bilancio; esercizio provvisorio max 4 mesi", "lesson": "M6-01" },
+        { "t": "Fasi della spesa", "d": "Impegno, liquidazione, ordinazione, pagamento", "lesson": "M6-01" },
+        { "t": "Residui", "d": "Attivi: accertati non riscossi; passivi: impegnati non pagati", "lesson": "M6-01" }
+      ]},
+      { "id": "pa", "label": "Programma annuale", "lessons": ["M6-02", "M6-07"], "nodes": [
+        { "t": "Chi e quando", "d": "DS predispone, Giunta propone 30/11, CdI approva 31/12", "lesson": "M6-07" },
+        { "t": "Aggregati", "d": "A01-A06, P01-P05, G, R98 (fondo di riserva ≤ 10%), Z101", "lesson": "M6-07" },
+        { "t": "Variazioni", "d": "Entrate finalizzate: decreto del DS; altre: delibera del CdI", "lesson": "M6-07" },
+        { "t": "30 giugno", "d": "Verifica dello stato di attuazione", "lesson": "M6-02" }
+      ]},
+      { "id": "cons", "label": "Conto consuntivo", "lessons": ["M6-07", "M6-08"], "nodes": [
+        { "t": "Tre date", "d": "DSGA 15/3 · revisori 15/4 · CdI 30/4", "lesson": "M6-08" },
+        { "t": "Inventario", "d": "Consegnatario il DSGA; ricognizione ogni 5 anni", "lesson": "M6-07" }
+      ]},
+      { "id": "neg", "label": "Attività negoziale", "lessons": ["M6-04"], "nodes": [
+        { "t": "Art. 44", "d": "DS titolare; DSGA istruttoria", "lesson": "M6-04" },
+        { "t": "Art. 45", "d": "CdI: delibere dirette (c. 1) e criteri oltre 10.000 € (c. 2)", "lesson": "M6-04" },
+        { "t": "MEPA", "d": "Obbligatorio da 5.000 €", "lesson": "M6-04" }
+      ]},
+      { "id": "nov", "label": "Pagamenti e fondi", "lessons": ["M6-03", "M6-05"], "nodes": [
+        { "t": "PagoPA", "d": "Incassi dalle famiglie; contributo volontario detraibile", "lesson": "M6-03" },
+        { "t": "30 giorni", "d": "Pagamento delle fatture; split payment", "lesson": "M6-03" },
+        { "t": "PNRR · PN 21-27", "d": "Soggetto attuatore: CUP, FUTURA; FSE+ e FESR", "lesson": "M6-05" }
+      ]},
+      { "id": "resp", "label": "Controlli e responsabilità", "lessons": ["M6-06"], "nodes": [
+        { "t": "Revisori", "d": "Uno MIM e uno MEF: regolarità, non merito", "lesson": "M6-06" },
+        { "t": "Agente contabile", "d": "Il DSGA rende il conto giudiziale", "lesson": "M6-06" },
+        { "t": "Danno erariale", "d": "Dolo o colpa grave; prescrizione 5 anni", "lesson": "M6-06" }
+      ]}
+    ]
+  },
+  "M7": {
+    "center": "Sistemi educativi europei",
+    "sub": "Come l'Europa orienta e come si confrontano i sistemi",
+    "branches": [
+      { "id": "ue", "label": "UE e istruzione", "lessons": ["M7-01"], "nodes": [
+        { "t": "Artt. 165-166 TFUE", "d": "Competenza di sostegno, nessuna armonizzazione", "lesson": "M7-01" },
+        { "t": "MAC", "d": "Metodo aperto di coordinamento (Lisbona 2000)", "lesson": "M7-01" },
+        { "t": "Eurydice", "d": "Rete informativa; unità italiana presso INDIRE", "lesson": "M7-01" }
+      ]},
+      { "id": "strat", "label": "Strategie e benchmark", "lessons": ["M7-02", "M7-12"], "nodes": [
+        { "t": "ET2030", "d": "Risoluzione 2021: 5 priorità", "lesson": "M7-02" },
+        { "t": "Abbandono < 9%", "d": "Traguardo europeo al 2030", "lesson": "M7-12" },
+        { "t": "Terziario ≥ 45%", "d": "Fascia 25-34 anni", "lesson": "M7-12" },
+        { "t": "Pilastro sociale", "d": "Principio 1; target di Porto (60% adulti in formazione)", "lesson": "M7-02" }
+      ]},
+      { "id": "comp", "label": "Competenze e qualifiche", "lessons": ["M7-03", "M7-07"], "nodes": [
+        { "t": "Competenze chiave 2018", "d": "8 competenze: conoscenze + abilità + atteggiamenti", "lesson": "M7-03" },
+        { "t": "EQF e QNQ", "d": "8 livelli; diploma 4, ITS 5, laurea 6", "lesson": "M7-03" },
+        { "t": "QCER", "d": "Consiglio d'Europa: A1-C2", "lesson": "M7-03" },
+        { "t": "Convalida", "d": "Racc. 2012; D.lgs. 13/2013; CPIA", "lesson": "M7-07" }
+      ]},
+      { "id": "sup", "label": "Università e VET", "lessons": ["M7-04", "M7-06"], "nodes": [
+        { "t": "Bologna 1999", "d": "Spazio europeo dell'istruzione superiore, 3 cicli, ECTS", "lesson": "M7-04" },
+        { "t": "Copenaghen 2002", "d": "Cooperazione nella formazione professionale", "lesson": "M7-04" },
+        { "t": "Erasmus+", "d": "KA1 mobilità, KA2 cooperazione, KA3 politiche", "lesson": "M7-06" }
+      ]},
+      { "id": "conf", "label": "Comparazione", "lessons": ["M7-05", "M7-08", "M7-11"], "nodes": [
+        { "t": "Strutture", "d": "Unica (nordici), comune (Italia), differenziata (Germania a 10 anni)", "lesson": "M7-05" },
+        { "t": "Valutazione", "d": "Ofsted; Finlandia senza ispettorato; SNV italiano", "lesson": "M7-05" },
+        { "t": "Obbligo", "d": "Francia dai 3 anni, Inghilterra dai 5", "lesson": "M7-05" }
+      ]},
+      { "id": "int", "label": "Organismi internazionali", "lessons": ["M7-09", "M7-10"], "nodes": [
+        { "t": "OCSE", "d": "PISA, TALIS, PIAAC", "lesson": "M7-09" },
+        { "t": "Consiglio d'Europa", "d": "CEDU, QCER, competenze per la cultura democratica", "lesson": "M7-09" },
+        { "t": "UNESCO · ONU", "d": "SDG 4, ISCED; Convenzione sui diritti dell'infanzia", "lesson": "M7-09" }
+      ]}
+    ]
+  }
+}

@@ -21,6 +21,8 @@ export default function Percorso({ mod }) {
         <Bar v={pct(read, ls.length)} color={m.color} />
         <p className="small muted">{read}/{ls.length} lezioni studiate</p>
         <div className="row">
+          {content.mappe?.[mod] && <a className="btn primary" href={`#/mappa/${mod}`}>🗺 Mappa visiva animata</a>}
+          {content.mappe?.[mod] && read / ls.length >= 0.8 && <a className="btn" href={`#/mappa/${mod}?sintesi`}>Prova di sintesi</a>}
           {m.areas.map(a => <a key={a} className="btn" href={`#/quiz/${a}`}>Quiz: {content.areas[a]}</a>)}
           {mod === 'M8' && <a className="btn" href="#/scritto">Esercitati sullo scritto</a>}
           {mod === 'M9' && <a className="btn" href="#/orale">Esercitati sui casi</a>}
