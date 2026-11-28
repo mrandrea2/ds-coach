@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useStore, update, exportData, importData, resetAll, setKey } from '../lib/store.js';
 import { useContent } from '../App.jsx';
 import { lessonPace } from '../lib/planner.js';
+import { FontSize } from '../components.jsx';
 
 const GG = ['', 'Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab', 'Dom'];
 
@@ -23,6 +24,7 @@ export default function Impostazioni() {
     <div>
       <h1>Impostazioni</h1>
       <div className="card form">
+        <div className="fsrow">Dimensione del testo <FontSize value={s.settings.fontScale || 1.12} onChange={v => set('fontScale', v)} /></div>
         <label>Data obiettivo della prova (stima, finché non esce il bando)
           <input type="date" value={s.settings.examDate} onChange={e => set('examDate', e.target.value)} />
         </label>

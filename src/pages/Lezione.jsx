@@ -4,7 +4,7 @@ import { useContent, go } from '../App.jsx';
 import { useStore, update, logDay } from '../lib/store.js';
 import { scheduleLesson, schedule } from '../lib/srs.js';
 import { today, shuffle, itDate } from '../lib/util.js';
-import { Md, useCoach, Spinner, QuizCard } from '../components.jsx';
+import { Md, useCoach, Spinner, QuizCard, ReadProgress, FontSize } from '../components.jsx';
 import { isStudyLesson } from '../lib/planner.js';
 import MappaVisiva from '../components/MappaVisiva.jsx';
 
@@ -119,8 +119,12 @@ export default function Lezione({ id, flag }) {
   };
 
   return (
-    <article className="lesson">
-      <a href={`#/percorso/${l.mod}`} className="back">← {m?.title}</a>
+    <article className="lesson" style={{ '--mc': m?.color || 'var(--coral)' }}>
+      {showLesson && phase === 'read' && <ReadProgress />}
+      <div className="lesson-top">
+        <a href={`#/percorso/${l.mod}`} className="back">← {m?.title}</a>
+        <FontSize value={s.settings.fontScale || 1.12} onChange={v => update(x => { x.settings.fontScale = v; })} />
+      </div>
       <div className="tag" style={{ color: m?.color }}>{m?.short} · {l.kind}</div>
       <h1>{l.title}</h1>
       {st?.readAt && (noRecall

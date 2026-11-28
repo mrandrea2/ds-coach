@@ -2,7 +2,50 @@ import React, { useEffect, useRef, useState } from 'react';
 import { renderMd } from './lib/md.js';
 import { coach } from './lib/api.js';
 
-export const Md = ({ src, className = '' }) => <div className={'md ' + className} dangerouslySetInnerHTML={{ __html: renderMd(src) }} />;
+export function Md({ src, className = '' }) {
+  const ref = useRef(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || !('IntersectionObserver' in window)) return;
+    const secs = el.querySelectorAll('.msec, .callout, table');
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+    secs.forEach(x => { x.classList.add('rv'); io.observe(x); });
+    // tabelle: etichette per la vista a schede su smartphone
+    el.querySelectorAll('table').forEach(t => {
+      const hs = [...t.querySelectorAll('thead th')].map(h => h.textContent.trim());
+      if (hs.length >= 3) { t.classList.add('stack'); t.querySelectorAll('tbody tr').forEach(r => [...r.children].forEach((td, i) => td.setAttribute('data-label', hs[i] || ''))); }
+    });
+    // domande d'esame: soluzione nascosta, tocca per vederla
+    const sols = el.querySelectorAll('.msec.domande em');
+    sols.forEach(e => { if (/^\(?[a-d]\)?$/i.test(e.textContent.trim())) { e.classList.add('sol'); e.title = 'Tocca per vedere la soluzione'; } });
+    const onClick = ev => { const t = ev.target.closest('em.sol'); if (t) t.classList.toggle('shown'); };
+    el.addEventListener('click', onClick);
+    return () => { io.disconnect(); el.removeEventListener('click', onClick); };
+  }, [src]);
+  return <div ref={ref} className={'md ' + className} dangerouslySetInnerHTML={{ __html: renderMd(src) }} />;
+}
+
+export function ReadProgress() {
+  const [p, setP] = useState(0);
+  useEffect(() => {
+    const f = () => { const h = document.documentElement; const m = h.scrollHeight - h.clientHeight; setP(m > 0 ? Math.min(100, (h.scrollTop / m) * 100) : 0); };
+    f(); window.addEventListener('scroll', f, { passive: true }); window.addEventListener('resize', f);
+    return () => { window.removeEventListener('scroll', f); window.removeEventListener('resize', f); };
+  }, []);
+  return <div className="readbar"><div style={{ width: p + '%' }} /></div>;
+}
+
+export const FONT_STEPS = [0.9, 1, 1.12, 1.25, 1.4];
+export function FontSize({ value = 1, onChange }) {
+  const i = Math.max(0, FONT_STEPS.indexOf(value) < 0 ? 1 : FONT_STEPS.indexOf(value));
+  return (
+    <div className="fontsize" role="group" aria-label="Dimensione del testo">
+      <button onClick={() => onChange(FONT_STEPS[Math.max(0, i - 1)])} disabled={i === 0} aria-label="Testo più piccolo">A−</button>
+      <span>{Math.round(FONT_STEPS[i] * 100)}%</span>
+      <button onClick={() => onChange(FONT_STEPS[Math.min(FONT_STEPS.length - 1, i + 1)])} disabled={i === FONT_STEPS.length - 1} aria-label="Testo più grande">A+</button>
+    </div>
+  );
+}
 
 export const Bar = ({ v, color }) => <div className="bar"><div style={{ width: Math.min(100, v) + '%', background: color }} /></div>;
 
@@ -57,7 +100,7 @@ export function QuizCard({ q, onAnswer, showArea, areas, examMode }) {
         })}
       </div>
       {answered && !examMode && (
-        <div className={'fb ' + (pick === q.c ? 'ok' : 'ko')}>
+        <div className={'fb pop ' + (pick === q.c ? 'ok' : 'ko')}>
           <b>{pick === q.c ? 'Esatto.' : 'Non è così.'}</b> {q.e}
           {q.t && <div className="trap"><b>Trappola:</b> {q.t}</div>}
           <button className="btn primary" onClick={() => onAnswer(pick === q.c, pick)}>Avanti →</button>
@@ -80,7 +123,7 @@ export function FlashCard({ c, onGrade }) {
         </>
       ) : (
         <>
-          <div className="answer">{c.b}</div>
+          <div className="answer flipin">{c.b}</div>
           <div className="grades">
             <button className="btn g1" onClick={() => onGrade(1)}>Non sapevo</button>
             <button className="btn g3" onClick={() => onGrade(3)}>A fatica</button>

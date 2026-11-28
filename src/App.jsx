@@ -61,6 +61,8 @@ export default function App() {
   const [needLogin, setNeedLogin] = useState(false);
   const [loadErr, setLoadErr] = useState('');
   const route = useRoute();
+  const st = useStore();
+  useEffect(() => { document.documentElement.style.setProperty('--fs', st.settings.fontScale || 1.12); }, [st.settings.fontScale]);
 
   useEffect(() => {
     if (!getKey()) { setNeedLogin(true); return; }
@@ -104,7 +106,7 @@ export default function App() {
         </nav>
         <a href="#/impostazioni" className="gear">⚙</a>
       </header>
-      <main className="wrap">{page}</main>
+      <main className="wrap" key={p1 || 'oggi'}>{page}</main>
       <nav className="bottomnav">
         {NAV.map(([p, l, i]) => <a key={p} href={'#' + p} className={active === p ? 'on' : ''}><span>{i}</span>{l}</a>)}
       </nav>

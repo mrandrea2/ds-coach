@@ -3,7 +3,7 @@ import { today } from './util.js';
 
 const KEY = 'dscoach.v1';
 const DEFAULT = {
-  settings: { examDate: '2027-10-01', minutes: 90, studyDays: [1, 2, 3, 4, 5, 6], newPerDay: 0, quizNewPerDay: 15 },
+  settings: { examDate: '2027-10-01', minutes: 90, studyDays: [1, 2, 3, 4, 5, 6], newPerDay: 0, quizNewPerDay: 15, fontScale: 1.12 },
   lessons: {},      // id -> {readAt, step, next, reviews:[{d,r}], recall}
   items: {},        // quiz/card id -> {ef, iv, reps, due, lapses, last, h:[0/1]}
   days: {},         // 'YYYY-MM-DD' -> {sec, ans, ok, lessons, reviews}
