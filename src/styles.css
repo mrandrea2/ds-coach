@@ -271,3 +271,6 @@ ul.tracce { padding-left: 18px; } ul.tracce li { margin: 6px 0; }
 @keyframes bounce { 0%,100% { transform: translateY(-50%); } 50% { transform: translate(4px,-50%); } }
 .hero { background: linear-gradient(135deg, var(--navy) 0%, var(--navy2) 100%); box-shadow: 0 8px 24px rgba(20,33,61,.25); }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .rv { opacity: 1; transform: none; } }
+
+.newver { position: sticky; top: 52px; z-index: 30; display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; padding: 10px 14px; background: #fff4dc; border-bottom: 2px solid #d98e04; font-weight: 600; color: var(--navy); animation: fadeup .4s ease both; }
+.newver .btn { min-height: 36px; padding: 6px 14px; }

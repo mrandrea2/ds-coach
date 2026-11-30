@@ -1,9 +1,48 @@
 {
   "framework": "vite",
   "functions": {
-    "api/content.js": { "includeFiles": "content/**", "maxDuration": 15 },
-    "api/estesa.js": { "includeFiles": "content/estese/**", "maxDuration": 10 },
-    "api/coach.js": { "maxDuration": 120 },
-    "api/novita.js": { "maxDuration": 300 }
-  }
+    "api/content.js": {
+      "includeFiles": "content/**",
+      "maxDuration": 15
+    },
+    "api/estesa.js": {
+      "includeFiles": "content/estese/**",
+      "maxDuration": 10
+    },
+    "api/coach.js": {
+      "maxDuration": 120
+    },
+    "api/novita.js": {
+      "maxDuration": 300
+    }
+  },
+  "headers": [
+    {
+      "source": "/",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/index.html",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/manifest.webmanifest",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    }
+  ]
 }

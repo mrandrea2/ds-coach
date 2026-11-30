@@ -16,6 +16,28 @@ import Impostazioni from './pages/Impostazioni.jsx';
 import { MappaPage } from './components/MappaVisiva.jsx';
 
 const Ctx = createContext(null);
+
+// Avvisa quando è uscita una nuova versione (l'app installata su PC resta aperta e non si ricarica da sola)
+function useNewVersion() {
+  const [nv, setNv] = useState(false);
+  useEffect(() => {
+    const cur = document.querySelector('script[src*="/assets/index-"]')?.getAttribute('src');
+    if (!cur) return;
+    const check = async () => {
+      try {
+        const html = await (await fetch('/?v=' + Date.now(), { cache: 'no-store' })).text();
+        const m = html.match(/\/assets\/index-[^"']+\.js/);
+        if (m && !cur.endsWith(m[0])) setNv(true);
+      } catch {}
+    };
+    check();
+    const t = setInterval(check, 15 * 60 * 1000);
+    const vis = () => document.visibilityState === 'visible' && check();
+    document.addEventListener('visibilitychange', vis); window.addEventListener('focus', vis);
+    return () => { clearInterval(t); document.removeEventListener('visibilitychange', vis); window.removeEventListener('focus', vis); };
+  }, []);
+  return nv;
+}
 export const useContent = () => useContext(Ctx);
 
 export function useRoute() {
@@ -62,6 +84,7 @@ export default function App() {
   const [loadErr, setLoadErr] = useState('');
   const route = useRoute();
   const st = useStore();
+  const newVersion = useNewVersion();
   useEffect(() => { document.documentElement.style.setProperty('--fs', st.settings.fontScale || 1.12); }, [st.settings.fontScale]);
 
   useEffect(() => {
@@ -106,6 +129,9 @@ export default function App() {
         </nav>
         <a href="#/impostazioni" className="gear">⚙</a>
       </header>
+      {newVersion && (
+        <div className="newver">✨ È disponibile una nuova versione dell'app. <button className="btn primary" onClick={() => window.location.reload()}>Aggiorna ora</button></div>
+      )}
       <main className="wrap" key={p1 || 'oggi'}>{page}</main>
       <nav className="bottomnav">
         {NAV.map(([p, l, i]) => <a key={p} href={'#' + p} className={active === p ? 'on' : ''}><span>{i}</span>{l}</a>)}
