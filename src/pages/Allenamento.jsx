@@ -3,13 +3,14 @@ import { useContent } from '../App.jsx';
 import { useStore, update, logDay, getState } from '../lib/store.js';
 import { schedule } from '../lib/srs.js';
 import { reviewQueue, allItems, itemReady } from '../lib/planner.js';
+import Prossima from '../components/Prossima.jsx';
 import { shuffle, today } from '../lib/util.js';
 import { QuizCard, FlashCard, Empty, Bar } from '../components.jsx';
 
 function record(it, grade) {
   const wasNew = !getState().items[it.id];
   update(x => { x.items[it.id] = schedule(x.items[it.id], grade); });
-  logDay(d => { d.ans++; if (grade >= 3) d.ok++; if (wasNew) d.newIntro = (d.newIntro || 0) + 1; });
+  logDay(d => { d.ans++; d.ripasso = (d.ripasso || 0) + 1; if (grade >= 3) d.ok++; if (wasNew) d.newIntro = (d.newIntro || 0) + 1; });
 }
 
 function Session({ items, title, subtitle, back = '#/allenamento' }) {
@@ -33,8 +34,8 @@ function Session({ items, title, subtitle, back = '#/allenamento' }) {
             <ul className="small">{wrong.map(w => <li key={w.id}>{w.q || w.f}<br /><span className="muted">{w.type === 'quiz' ? w.o[w.c] : w.b}</span></li>)}</ul>
             <p className="small muted">Torneranno domani: è il ritmo giusto per riparare un ricordo fragile.</p>
           </>}
-          <a className="btn primary" href="#/">Torna a Oggi</a>
         </div>
+        <Prossima />
       </div>
     );
   }
@@ -47,16 +48,16 @@ function Session({ items, title, subtitle, back = '#/allenamento' }) {
       {subtitle && <p className="muted small">{subtitle}</p>}
       <Bar v={(i / items.length) * 100} />
       {it.type === 'quiz'
-        ? <QuizCard key={it.id} q={it} showArea areas={content.areas} onAnswer={good => { record(it, good ? 4 : 1); done(good); }} />
+        ? <QuizCard key={it.id} q={it} showArea areas={content.areas} onAnswer={(good, _, caso) => { record(it, good ? (caso ? 3 : 4) : 1); done(good); }} />
         : <FlashCard key={it.id} c={it} onGrade={g => { record(it, g); done(g >= 3); }} />}
     </div>
   );
 }
 
-export function Ripasso() {
+export function Ripasso({ query = '' }) {
   const content = useContent();
   const s = useStore();
-  const items = useMemo(() => { const { due, news } = reviewQueue(content, s); return shuffle([...due, ...news]).slice(0, 80); }, []);
+  const items = useMemo(() => { const { due, news } = reviewQueue(content, s); const n = +(new URLSearchParams(query).get('n')) || 80; const old = [...due].sort((a, b) => (s.items[a.id].due < s.items[b.id].due ? -1 : 1)); const quota = Math.min(news.length, Math.max(n - old.length, Math.round(n * 0.25))); return shuffle([...old.slice(0, n - quota), ...news.slice(0, quota)]); }, []);
   return <Session items={items} title="Ripasso misto" subtitle="Aree mescolate: prima di rispondere chiediti quale norma si applica." back="#/" />;
 }
 

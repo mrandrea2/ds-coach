@@ -7,12 +7,18 @@ import Lezione from './pages/Lezione.jsx';
 import { Ripasso, Flashcards, QuizArea, Errori } from './pages/Allenamento.jsx';
 import Allenamento from './pages/AllenamentoHome.jsx';
 import Simulazione from './pages/Simulazione.jsx';
-import { ScrittoList, ScrittoDo } from './pages/Scritto.jsx';
-import { OraleList, OraleDo } from './pages/Orale.jsx';
+import Palestra from './pages/Palestra.jsx';
+import Inglese from './pages/Inglese.jsx';
+import Cuffia from './pages/Cuffia.jsx';
+import { Icona } from './components/Icone.jsx';
+import { avviaSync } from './lib/sync.js';
+import { ScrittoList, ScrittoDo, ScrittoProva } from './pages/Scritto.jsx';
+import { OraleList, OraleDo, OraleProva } from './pages/Orale.jsx';
 import Coach from './pages/Coach.jsx';
 import Novita from './pages/Novita.jsx';
 import Progressi from './pages/Progressi.jsx';
 import Impostazioni from './pages/Impostazioni.jsx';
+import Prove from './pages/Prove.jsx';
 import { MappaPage } from './components/MappaVisiva.jsx';
 
 const Ctx = createContext(null);
@@ -63,7 +69,7 @@ function Login({ onOk, error }) {
   return (
     <div className="login">
       <form onSubmit={submit} className="card">
-        <div className="brand big">DS<span>·</span>Coach</div>
+        <div className="brand big">DS Coach</div>
         <p className="muted">Preparazione al concorso per dirigente scolastico</p>
         <input type="password" placeholder="Password dell'app" value={k} onChange={e => setK(e.target.value)} autoFocus />
         <button className="btn primary" disabled={busy || !k}>{busy ? 'Verifico…' : 'Entra'}</button>
@@ -74,8 +80,8 @@ function Login({ onOk, error }) {
 }
 
 const NAV = [
-  ['/', 'Oggi', '☀'], ['/percorso', 'Percorso', '☰'], ['/allenamento', 'Allenati', '✎'],
-  ['/coach', 'Coach', '✦'], ['/progressi', 'Progressi', '▲'],
+  ['/', 'Oggi', 'oggi'], ['/percorso', 'Studia', 'percorso'], ['/allenamento', 'Allenati', 'allena'],
+  ['/prove', 'Prove', 'prove'], ['/coach', 'Coach', 'coach'],
 ];
 
 export default function App() {
@@ -92,6 +98,7 @@ export default function App() {
     fetchContent().then(setContent).catch(e => { setLoadErr(e.message); setNeedLogin(true); });
   }, []);
 
+  useEffect(() => { if (content) avviaSync(); }, [content]);
   if (needLogin && !content) return <Login onOk={c => { setContent(c); setNeedLogin(false); }} error={loadErr} />;
   if (!content) return <div className="loading">Carico i contenuti…</div>;
 
@@ -104,11 +111,17 @@ export default function App() {
     case 'mappa': page = <MappaPage key={p2 + query} mod={p2} flag={query} />; break;
     case 'lezione': page = <Lezione key={p2 + query} id={p2} flag={query} />; break;
     case 'allenamento': page = <Allenamento />; break;
-    case 'ripasso': page = <Ripasso />; break;
+    case 'ripasso': page = <Ripasso query={query} />; break;
     case 'flashcard': page = <Flashcards />; break;
     case 'quiz': page = <QuizArea key={p2} area={p2} />; break;
     case 'errori': page = <Errori />; break;
     case 'sim': page = <Simulazione />; break;
+    case 'palestra': page = <Palestra g={p2} />; break;
+    case 'inglese': page = <Inglese id={p2} />; break;
+    case 'cuffia': page = <Cuffia />; break;
+    case 'prova-scritta': page = <ScrittoProva />; break;
+    case 'prova-orale': page = <OraleProva />; break;
+    case 'prove': page = <Prove />; break;
     case 'scritto': page = p2 ? <ScrittoDo key={p2} id={p2} /> : <ScrittoList />; break;
     case 'orale': page = p2 ? <OraleDo key={p2} id={p2} /> : <OraleList />; break;
     case 'coach': page = <Coach key={query} query={query} />; break;
@@ -117,24 +130,27 @@ export default function App() {
     case 'impostazioni': page = <Impostazioni />; break;
     default: page = <Today />;
   }
-  const active = '/' + (p1 || '');
+  const FAM = { lezione: 'percorso', mappa: 'percorso', ripasso: 'allenamento', flashcard: 'allenamento', quiz: 'allenamento', errori: 'allenamento', palestra: 'allenamento', cuffia: 'allenamento', sim: 'prove', scritto: 'prove', orale: 'prove', inglese: 'prove', 'prova-scritta': 'prove', 'prova-orale': 'prove' };
+  const active = '/' + (FAM[p1] || p1 || '');
+  const immerso = (p1 === 'palestra' && p2) || p1 === 'prova-orale';
   return (
     <Ctx.Provider value={content}>
-      <header className="top">
-        <a href="#/" className="brand">DS<span>·</span>Coach</a>
+      <header className={'top' + (immerso ? ' via-su' : '')}>
+        <a href="#/" className="brand">DS Coach</a>
         <nav className="topnav">
           {NAV.map(([p, l]) => <a key={p} href={'#' + p} className={active === p ? 'on' : ''}>{l}</a>)}
+          <a href="#/progressi" className={active === '/progressi' ? 'on' : ''}>Progressi</a>
           <a href="#/novita" className={active === '/novita' ? 'on' : ''}>Novità</a>
-          <a href="#/impostazioni" className={active === '/impostazioni' ? 'on' : ''}>⚙</a>
+          <a href="#/impostazioni" className={active === '/impostazioni' ? 'on' : ''} aria-label="Impostazioni"><Icona n="ingranaggio" size={18} /></a>
         </nav>
-        <a href="#/impostazioni" className="gear">⚙</a>
+        <a href="#/impostazioni" className="gear" aria-label="Impostazioni"><Icona n="ingranaggio" size={20} /></a>
       </header>
       {newVersion && (
-        <div className="newver">✨ È disponibile una nuova versione dell'app. <button className="btn primary" onClick={() => window.location.reload()}>Aggiorna ora</button></div>
+        <div className="newver">È uscita una nuova versione dell'app. <button className="btn primary" onClick={() => window.location.reload()}>Aggiorna ora</button></div>
       )}
-      <main className="wrap" key={p1 || 'oggi'}>{page}</main>
-      <nav className="bottomnav">
-        {NAV.map(([p, l, i]) => <a key={p} href={'#' + p} className={active === p ? 'on' : ''}><span>{i}</span>{l}</a>)}
+      <main className={'wrap' + (immerso ? ' immerso' : '')} key={p1 || 'oggi'}>{page}</main>
+      <nav className={'bottomnav' + (immerso ? ' via-giu' : '')}>
+        {NAV.map(([p, l, i]) => <a key={p} href={'#' + p} className={active === p ? 'on' : ''}><Icona n={i} />{l}</a>)}
       </nav>
     </Ctx.Provider>
   );

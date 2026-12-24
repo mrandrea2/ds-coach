@@ -7,6 +7,9 @@ import { today, shuffle, itDate } from '../lib/util.js';
 import { Md, useCoach, Spinner, QuizCard, ReadProgress, FontSize } from '../components.jsx';
 import { isStudyLesson } from '../lib/planner.js';
 import MappaVisiva from '../components/MappaVisiva.jsx';
+import Ascolta from '../components/Ascolta.jsx';
+import Prossima from '../components/Prossima.jsx';
+import { stop as zitto } from '../lib/voce.js';
 
 function schemaFrom(ext) {
   if (!ext) return '';
@@ -97,7 +100,7 @@ export default function Lezione({ id, flag }) {
     logDay(d => { if (!st?.readAt) d.lessons++; });
     setPhase('end'); setShowLesson(false); window.scrollTo(0, 0);
   };
-  const finishRead = () => { if (noRecall) return markRead(); setPhase('recall'); setShowLesson(false); window.scrollTo(0, 0); };
+  const finishRead = () => { zitto(); if (noRecall) return markRead(); setPhase('recall'); setShowLesson(false); window.scrollTo(0, 0); };
   const rate = rating => {
     update(x => {
       const prev = x.lessons[id] || {};
@@ -110,9 +113,9 @@ export default function Lezione({ id, flag }) {
     if (!reviewMode && quizPool.length && l.kind !== 'checklist') { setPhase('quiz'); window.scrollTo(0, 0); }
     else setPhase('end');
   };
-  const answerQ = ok => {
+  const answerQ = (ok, _, caso) => {
     const q = quizPool[qIdx];
-    update(x => { x.items[q.id] = schedule(x.items[q.id], ok ? 4 : 1); });
+    update(x => { x.items[q.id] = schedule(x.items[q.id], ok ? (caso ? 3 : 4) : 1); });
     logDay(d => { d.ans++; if (ok) d.ok++; if (!s.items[q.id]) d.newIntro = (d.newIntro || 0) + 1; });
     if (ok) setScore(v => v + 1);
     if (qIdx + 1 < quizPool.length) setQIdx(qIdx + 1); else setPhase('end');
@@ -122,7 +125,7 @@ export default function Lezione({ id, flag }) {
     <article className="lesson" style={{ '--mc': m?.color || 'var(--coral)' }}>
       {showLesson && phase === 'read' && <ReadProgress />}
       <div className="lesson-top">
-        <a href={`#/percorso/${l.mod}`} className="back">← {m?.title}</a>
+        <a href={`#/percorso/${l.mod}`} className="back">{m?.title}</a>
         <FontSize value={s.settings.fontScale || 1.12} onChange={v => update(x => { x.settings.fontScale = v; })} />
       </div>
       <div className="tag" style={{ color: m?.color }}>{m?.short} · {l.kind}</div>
@@ -165,15 +168,15 @@ export default function Lezione({ id, flag }) {
 
       {phase === 'end' && (
         <div className="card done-box">
-          <h3>✓ Fatto</h3>
+          <h3>{reviewMode ? 'Lezione richiamata' : 'Lezione conclusa'}</h3>
           {quizPool.length > 0 && !reviewMode && <p>Quiz: {score}/{quizPool.length}. Gli errori torneranno domani nel ripasso misto.</p>}
           {noRecall
             ? <p className="small muted">{l.kind === 'mappa' ? 'Ora hai la struttura: parti dalla prima lezione del modulo.' : 'Segnata come letta. Non entra nel ripasso.'}</p>
             : <p className="small muted">Prossimo richiamo di questa lezione: {itDate(s.lessons[id]?.next)}. Concediti 5 minuti di pausa senza schermo.</p>}
           <div className="row">
-            <button className="btn primary" onClick={() => go('/')}>Torna a Oggi</button>
-            {next && next.mod === l.mod && <a className="btn" href={`#/lezione/${next.id}`}>Lezione successiva →</a>}
+            {next && next.mod === l.mod && <a className="btn quieto" href={`#/lezione/${next.id}`}>Lezione successiva: {next.title}</a>}
           </div>
+          <Prossima />
         </div>
       )}
 
@@ -185,6 +188,7 @@ export default function Lezione({ id, flag }) {
               <button className={tab === 'sintesi' ? 'on' : ''} onClick={() => setTab('sintesi')}>Sintesi del fascicolo · {Math.max(3, Math.round(l.words / 180))} min</button>
             </div>
           )}
+          {phase === 'read' && l.kind !== 'mappa' && (tab === 'estesa' && hasExt ? ext : l.md) && <Ascolta key={tab} md={tab === 'estesa' && hasExt ? ext : l.md} titolo={l.title} />}
           {tab === 'estesa' && hasExt
             ? (ext ? <Md src={ext} /> : extErr ? <p className="err">{extErr}</p> : <Spinner label="Carico la lezione completa…" />)
             : <Md src={l.md} />}
@@ -203,7 +207,7 @@ export default function Lezione({ id, flag }) {
 
           {s.deep[id] && (
             <section className="deep">
-              <div className="tag">✦ Approfondimento del coach</div>
+              <div className="tag">Approfondimento del coach</div>
               <Md src={s.deep[id]} />
               <p className="small muted">Generato dall'IA: verifica numeri e date sulle fonti ufficiali prima di memorizzarli.</p>
             </section>
@@ -212,7 +216,7 @@ export default function Lezione({ id, flag }) {
           <section className="card coachbar">
             <h3>Coach su questa lezione</h3>
             <div className="row">
-              <button className="btn" disabled={busy} onClick={deepen}>{s.deep[id] ? 'Rigenera approfondimento' : '✦ Approfondisci (più contenuti)'}</button>
+              <button className="btn" disabled={busy} onClick={deepen}>{s.deep[id] ? 'Rigenera approfondimento' : 'Approfondisci'}</button>
               <button className="btn" disabled={busy} onClick={genQuiz}>Genera 6 quiz</button>
               <a className="btn" href={`#/coach?lesson=${id}`}>Interrogami</a>
               <button className="btn" disabled={busy} onClick={verify}>Verifica vigenza (web)</button>
@@ -228,7 +232,7 @@ export default function Lezione({ id, flag }) {
 
           {phase === 'read' && (
             <div className="sticky-end">
-              <button className="btn primary big" onClick={finishRead}>{noRecall ? (st?.readAt ? 'Fatto' : 'Ho letto ✓') : st?.readAt ? 'Richiamo e ripasso' : 'Ho letto: passo al richiamo →'}</button>
+              <button className="btn primary big" onClick={finishRead}>{noRecall ? (st?.readAt ? 'Fatto' : 'Ho letto ✓') : st?.readAt ? 'Richiamo e ripasso' : 'Ho letto: passo al richiamo'}</button>
             </div>
           )}
         </>

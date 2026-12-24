@@ -1,100 +1,85 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useContent } from '../App.jsx';
 import { useStore, update, logDay } from '../lib/store.js';
 import { schedule } from '../lib/srs.js';
-import { shuffle, today, itDate, pct } from '../lib/util.js';
-import { QuizCard, Timer, Bar } from '../components.jsx';
+import { shuffle, today, itDate, pct, mancano } from '../lib/util.js';
+import { PESI, SOGLIE, soglia } from '../lib/stima.js';
+import { Timer, Bar, Confetti } from '../components.jsx';
+import { Icona } from '../components/Icone.jsx';
+import Prossima from '../components/Prossima.jsx';
+
+const K = 'dscoach.sim';
+const leggi = () => { try { const r = JSON.parse(localStorage.getItem(K)); return r && r.fine > Date.now() ? r : null; } catch { return null; } };
 
 export default function Simulazione() {
-  const content = useContent();
-  const s = useStore();
-  const [cfg, setCfg] = useState({ n: 50, min: 75 });
-  const [run, setRun] = useState(null); // {items, answers, t0}
-  const [i, setI] = useState(0);
-  const [end, setEnd] = useState(false);
+  const content = useContent(), s = useStore();
+  const [run, setRun] = useState(null), [i, setI] = useState(0), [fine, setFine] = useState(null), [sospesa, setSospesa] = useState(leggi), [conf, setConf] = useState(false);
+  const Q = id => content.quiz.find(q => q.id === id) || s.genQuiz.find(q => q.id === id);
+  const so = soglia(s);
+  useEffect(() => { if (run) localStorage.setItem(K, JSON.stringify(run)); }, [run]);
 
-  const start = () => {
-    const pool = shuffle([...content.quiz, ...s.genQuiz]);
-    // distribuzione uniforme sulle 9 aree
-    const by = {}; pool.forEach(q => (by[q.area] = by[q.area] || []).push(q));
-    const items = []; let k = 0; const areas = Object.keys(by);
-    while (items.length < Math.min(cfg.n, pool.length)) { const a = areas[k++ % areas.length]; if (by[a].length) items.push(by[a].pop()); }
-    setRun({ items: shuffle(items), answers: {}, t0: Date.now() }); setI(0); setEnd(false);
+  const start = mezza => {
+    const usati = new Set(s.sims.slice(-4).flatMap(x => x.ids || []));
+    const ids = [];
+    for (const a of Object.keys(PESI)) {
+      const pool = shuffle(content.quiz.filter(q => String(q.area) === a)).sort((x, y) => usati.has(x.id) - usati.has(y.id));
+      ids.push(...pool.slice(0, mezza ? Math.round(PESI[a] / 2) : PESI[a]).map(q => q.id));
+    }
+    const min = mezza ? 38 : 75;
+    setRun({ ids: shuffle(ids), ord: Object.fromEntries(ids.map(id => [id, shuffle([0, 1, 2, 3].slice(0, Q(id).o.length))])), risp: {}, dub: {}, t0: Date.now(), fine: Date.now() + min * 60000 }); setI(0); setFine(null); window.scrollTo(0, 0);
   };
-  const finish = (r = run) => {
-    const byArea = {}; let ok = 0;
-    r.items.forEach(q => {
-      const good = r.answers[q.id] === q.c;
-      if (good) ok++;
-      byArea[q.area] = byArea[q.area] || { n: 0, ok: 0 }; byArea[q.area].n++; if (good) byArea[q.area].ok++;
-    });
+  const consegna = () => {
+    const r = run; if (!r || fine) return; const byArea = {}; let ok = 0;
+    r.ids.forEach(id => { const q = Q(id); const g = r.risp[id] === q.c; if (g) ok++; const b = byArea[q.area] = byArea[q.area] || { n: 0, ok: 0 }; b.n++; if (g) b.ok++; });
+    const sec = Math.round((Math.min(Date.now(), r.fine) - r.t0) / 1000), dubOk = r.ids.filter(id => r.dub[id] && r.risp[id] === Q(id).c).length, nd = Object.values(r.dub).filter(Boolean).length;
     update(x => {
-      r.items.forEach(q => { if (q.id in r.answers) x.items[q.id] = schedule(x.items[q.id], r.answers[q.id] === q.c ? 4 : 1); });
-      x.sims.push({ date: today(), n: r.items.length, ok, sec: Math.round((Date.now() - r.t0) / 1000), byArea });
+      r.ids.forEach(id => { if (id in r.risp) x.items[id] = schedule(x.items[id], r.risp[id] === Q(id).c ? (r.dub[id] ? 3 : 4) : 1); });
+      x.sims.push({ id: Date.now().toString(36), date: today(), n: r.ids.length, ok, sec, byArea, ids: r.ids });
     });
-    logDay(d => { d.sec += Math.round((Date.now() - r.t0) / 1000); d.ans += Object.keys(r.answers).length; d.ok += ok; });
-    setEnd(true);
+    logDay(d => { d.sec += sec; d.ans += Object.keys(r.risp).length; d.ok += ok; d.prova = (d.prova || 0) + 1; });
+    localStorage.removeItem(K); setFine({ ok, n: r.ids.length, byArea, sec, dubOk, nd }); window.scrollTo(0, 0);
   };
 
   if (!run) return (
     <div>
-      <h1>Simulazione preselettiva</h1>
-      <p className="muted">Quesiti di tutte le aree, distribuiti in modo uniforme, senza feedback fino alla fine e con il tempo che scorre. Il formato reale (numero di quesiti, tempo, punteggi) va verificato sul bando: nel 2023 erano 50 quesiti in 75 minuti.</p>
-      <div className="card row">
-        <label>Quesiti <select value={cfg.n} onChange={e => setCfg({ ...cfg, n: +e.target.value })}>{[25, 50, 100].map(n => <option key={n}>{n}</option>)}</select></label>
-        <label>Minuti <input type="number" value={cfg.min} onChange={e => setCfg({ ...cfg, min: +e.target.value })} style={{ width: 70 }} /></label>
-        <button className="btn primary" onClick={start}>Inizia</button>
-      </div>
-      {s.sims.length > 0 && <>
-        <h2>Storico</h2>
-        <table className="tbl"><thead><tr><th>Data</th><th>Esito</th><th>Tempo</th></tr></thead><tbody>
-          {[...s.sims].reverse().map((x, k) => <tr key={k}><td>{itDate(x.date)}</td><td>{x.ok}/{x.n} ({pct(x.ok, x.n)}%)</td><td>{Math.round(x.sec / 60)} min</td></tr>)}
-        </tbody></table>
-      </>}
+      <h1>Simulazione della preselettiva</h1>
+      <p className="lead">50 quesiti in 75 minuti, ripartiti come nel bando 2023: sei per ciascuna delle prime otto aree, due sui sistemi europei. Un punto per ogni risposta giusta, zero per gli errori: quindi si risponde sempre, anche nel dubbio.</p>
+      {sospesa && <div className="striscia fissa"><b>Hai una simulazione aperta</b><span>{Object.keys(sospesa.risp).length} risposte date, il tempo sta ancora scorrendo.</span><div className="row"><button className="btn primary" onClick={() => { setRun(sospesa); setSospesa(null); }}>Riprendi</button><button className="btn quieto" onClick={() => { localStorage.removeItem(K); setSospesa(null); }}>Annullala</button></div></div>}
+      <div className="row"><button className="btn primary big" onClick={() => start(false)}>Inizia: 50 quesiti, 75 minuti</button><button className="btn" onClick={() => start(true)}>Mezza prova: 25 quesiti, 38 minuti</button></div>
+      <p className="small muted">Ultimo ammesso allo scritto nel 2024 in <select value={s.settings.regione} onChange={e => update(x => { x.settings.regione = e.target.value; })}>{Object.keys(SOGLIE).sort().map(r => <option key={r}>{r}</option>)}</select>: <b>{so}/50</b>. La soglia dipende da quanti candidati e posti ci sono: punta a 40.</p>
+      {s.sims.length > 0 && <><h2>Le tue simulazioni</h2>
+        <div className="storia">{s.sims.slice(-12).map((x, k) => { const v = Math.round((x.ok / x.n) * 50); return <div key={k} title={itDate(x.date)}><b>{v}</b><i style={{ height: v * 2.2 + 'px' }} className={v >= so ? 'sopra' : ''} /><span>{x.date.slice(8)}/{x.date.slice(5, 7)}</span></div>; })}<hr style={{ bottom: so * 2.2 + 24 + 'px' }} /></div>
+        <p className="small muted">Punteggi riportati a 50. La linea è la soglia di {s.settings.regione}.</p></>}
     </div>
   );
 
-  if (end) {
-    const last = s.sims[s.sims.length - 1];
-    const wrong = run.items.filter(q => run.answers[q.id] !== q.c);
+  if (fine) {
+    const v = Math.round((fine.ok / fine.n) * 50), sbag = run.ids.map(Q).filter(q => run.risp[q.id] !== q.c);
+    const peggio = Object.entries(fine.byArea).sort((a, b) => a[1].ok / a[1].n - b[1].ok / b[1].n)[0];
     return (
       <div>
-        <h1>Risultato: {last.ok}/{last.n} ({pct(last.ok, last.n)}%)</h1>
-        <div className="card">
-          {Object.entries(last.byArea).sort((a, b) => a[0] - b[0]).map(([a, v]) => (
-            <div key={a} className="arow"><span>{content.areas[a]}</span><Bar v={pct(v.ok, v.n)} /><span className="small">{v.ok}/{v.n}</span></div>
-          ))}
-        </div>
-        <h2>Errori ({wrong.length})</h2>
-        {wrong.map(q => (
-          <div key={q.id} className="card small">
-            <b>{q.q}</b>
-            <p>✗ {run.answers[q.id] != null ? q.o[run.answers[q.id]] : 'non risposto'}<br />✓ <b>{q.o[q.c]}</b></p>
-            <p className="muted">{q.e}</p>
-          </div>
-        ))}
-        <button className="btn primary" onClick={() => setRun(null)}>Chiudi</button>
+        {v >= so && <Confetti />}
+        <div className="esito"><p className="big-n">{fine.ok}<small>/{fine.n}</small></p>
+          <h1>{v >= so + 3 ? 'Ammesso, con margine' : v >= so ? 'Ammesso, di misura' : mancano(so - v) + ' alla soglia'}</h1>
+          <p>{fine.n < 50 && `Equivale a ${v}/50. `}Nel 2024 in {s.settings.regione} l'ultimo ammesso aveva {so}. Hai impiegato {Math.max(1, Math.round(fine.sec / 60))} min{fine.nd > 0 && `; dei ${fine.nd} quesiti segnati come dubbi ne hai presi ${fine.dubOk}`}.</p></div>
+        <div className="card">{Object.entries(fine.byArea).sort((a, b) => a[0] - b[0]).map(([a, x]) => <div key={a} className="arow"><span>{content.areas[a]}</span><Bar v={pct(x.ok, x.n)} /><span className="small">{x.ok}/{x.n}</span></div>)}</div>
+        {peggio && peggio[1].ok < peggio[1].n && <a className="striscia" href={`#/quiz/${peggio[0]}`}><b>Da qui recuperi di più: {content.areas[peggio[0]]}</b><span>Fai un quiz mirato oppure apri il modulo.</span></a>}
+        {sbag.length > 0 && <><h2>{sbag.length === 1 ? 'Rivedi l\'errore' : `Rivedi i ${sbag.length} errori`}</h2>
+          {sbag.map(q => <details key={q.id} className="card small"><summary>{q.q}</summary><p>{run.risp[q.id] != null ? <>Hai risposto: {q.o[run.risp[q.id]]}</> : 'Non hai risposto'}<br /><b>Giusta: {q.o[q.c]}</b></p><p className="muted">{q.e}</p>{q.lesson && <a href={`#/lezione/${q.lesson}`}>Apri la lezione</a>}</details>)}</>}
+        <Prossima />
       </div>
     );
   }
 
-  const q = run.items[i];
+  const id = run.ids[i], q = Q(id), date = Object.keys(run.risp).length, vuote = run.ids.length - date;
   return (
-    <div>
-      <div className="simhead">
-        <b>{i + 1}/{run.items.length}</b>
-        <Timer seconds={cfg.min * 60} running onEnd={() => finish(run)} />
-        <button className="btn" onClick={() => finish(run)}>Consegna</button>
-      </div>
-      <QuizCard key={q.id} q={q} examMode onAnswer={(good, pick) => {
-        const r = { ...run, answers: { ...run.answers, [q.id]: pick } };
-        setRun(r);
-        setTimeout(() => { if (i + 1 < r.items.length) setI(i + 1); else finish(r); }, 250);
-      }} />
-      <div className="row">
-        <button className="btn" disabled={i === 0} onClick={() => setI(i - 1)}>← indietro</button>
-        <button className="btn" onClick={() => i + 1 < run.items.length && setI(i + 1)}>salta →</button>
-      </div>
+    <div className="esame">
+      <div className="simhead"><b>{i + 1}/{run.ids.length}</b><Timer key={run.fine} seconds={Math.round((run.fine - Date.now()) / 1000)} fine={run.fine} running onEnd={consegna} /><button className="btn" onClick={() => setConf(true)}>Consegna</button></div>
+      {conf && <div className="striscia fissa"><b>{vuote ? (vuote === 1 ? 'Un quesito senza risposta' : `${vuote} quesiti senza risposta`) : 'Consegni la prova?'}</b><span>{vuote ? 'Un errore non toglie punti: conviene rispondere a tutto.' : 'Dopo la consegna vedi punteggio ed errori.'}</span><div className="row"><button className="btn primary" onClick={consegna}>Consegna</button><button className="btn quieto" onClick={() => { setConf(false); if (vuote) setI(run.ids.findIndex(x => !(x in run.risp))); }}>{vuote ? 'Torna ai vuoti' : 'Continua'}</button></div></div>}
+      <div className="card quiz" key={id}><p className="qtext">{q.q}</p>
+        <div className="opts">{run.ord[id].map(o => <button key={o} className={'opt' + (run.risp[id] === o ? ' picked' : '')} onClick={() => setRun({ ...run, risp: { ...run.risp, [id]: o } })}>{q.o[o]}</button>)}</div></div>
+      <div className="row nav-q"><button className="btn" disabled={!i} onClick={() => setI(i - 1)}>Indietro</button><button className={'btn' + (run.dub[id] ? ' segnato' : '')} aria-pressed={!!run.dub[id]} onClick={() => setRun({ ...run, dub: { ...run.dub, [id]: !run.dub[id] } })}><Icona n="bandiera" size={18} /> Dubbio</button><button className="btn primary" onClick={() => (i + 1 < run.ids.length ? setI(i + 1) : setConf(true))}>{i + 1 < run.ids.length ? 'Avanti' : 'Fine'}</button></div>
+      <div className="mappa-q">{run.ids.map((x, k) => <button key={x} aria-label={`Quesito ${k + 1}`} className={(k === i ? 'qui ' : '') + (x in run.risp ? 'ok ' : '') + (run.dub[x] ? 'dub' : '')} onClick={() => setI(k)}>{k + 1}</button>)}</div>
     </div>
   );
 }

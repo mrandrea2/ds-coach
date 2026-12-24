@@ -1,0 +1,1320 @@
+{
+"chi": {
+"nome": "Chi decide?",
+"desc": "Riconosci l'organo competente",
+"items": [
+{
+"id": "PC1",
+"t": "definisce gli indirizzi per l'elaborazione del PTOF",
+"a": "Dirigente scolastico",
+"n": "c. 14 L. 107/2015"
+},
+{
+"id": "PC2",
+"t": "assegna i docenti alle classi",
+"a": "Dirigente scolastico",
+"n": "art. 25 D.lgs. 165/2001, art. 396 TU"
+},
+{
+"id": "PC3",
+"t": "firma i contratti e svolge l'attività negoziale",
+"a": "Dirigente scolastico",
+"n": "art. 44 D.I. 129/2018"
+},
+{
+"id": "PC4",
+"t": "predispone il programma annuale",
+"a": "Dirigente scolastico",
+"n": "art. 5 D.I. 129/2018"
+},
+{
+"id": "PC5",
+"t": "è titolare delle relazioni sindacali d'istituto",
+"a": "Dirigente scolastico",
+"n": "art. 25 D.lgs. 165/2001"
+},
+{
+"id": "PC6",
+"t": "è datore di lavoro ai fini della sicurezza",
+"a": "Dirigente scolastico",
+"n": "art. 2 D.lgs. 81/2008"
+},
+{
+"id": "PC7",
+"t": "convoca e presiede il Collegio dei docenti",
+"a": "Dirigente scolastico",
+"n": "art. 7 TU"
+},
+{
+"id": "PC8",
+"t": "autorizza la libera professione dei docenti",
+"a": "Dirigente scolastico",
+"n": "art. 508 TU"
+},
+{
+"id": "PC9",
+"t": "impartisce al DSGA le direttive di massima",
+"a": "Dirigente scolastico",
+"n": "art. 25 c. 5 D.lgs. 165/2001"
+},
+{
+"id": "PC10",
+"t": "emana il decreto di costituzione del GLO",
+"a": "Dirigente scolastico",
+"n": "D.lgs. 66/2017"
+},
+{
+"id": "PC11",
+"t": "decreta la variazione di bilancio per entrate finalizzate",
+"a": "Dirigente scolastico",
+"n": "art. 10 c. 5 D.I. 129/2018"
+},
+{
+"id": "PC12",
+"t": "elabora il PTOF",
+"a": "Collegio dei docenti",
+"n": "art. 3 DPR 275/1999"
+},
+{
+"id": "PC13",
+"t": "adotta i libri di testo",
+"a": "Collegio dei docenti",
+"n": "art. 7 TU"
+},
+{
+"id": "PC14",
+"t": "delibera la suddivisione dell'anno in trimestri o quadrimestri",
+"a": "Collegio dei docenti",
+"n": "art. 7 TU"
+},
+{
+"id": "PC15",
+"t": "elegge i docenti del Comitato di valutazione (due dei tre)",
+"a": "Collegio dei docenti",
+"n": "c. 129 L. 107/2015"
+},
+{
+"id": "PC16",
+"t": "approva il piano annuale delle attività dei docenti",
+"a": "Collegio dei docenti",
+"n": "art. 28 CCNL 2006/09"
+},
+{
+"id": "PC17",
+"t": "delibera i criteri di valutazione degli apprendimenti e del comportamento",
+"a": "Collegio dei docenti",
+"n": "D.lgs. 62/2017"
+},
+{
+"id": "PC18",
+"t": "delibera il piano di formazione dei docenti",
+"a": "Collegio dei docenti",
+"n": "c. 124 L. 107/2015"
+},
+{
+"id": "PC19",
+"t": "individua le funzioni strumentali al PTOF",
+"a": "Collegio dei docenti",
+"n": "art. 33 CCNL 2006/09"
+},
+{
+"id": "PC20",
+"t": "approva il Piano per l'inclusione proposto dal GLI",
+"a": "Collegio dei docenti",
+"n": "D.lgs. 66/2017"
+},
+{
+"id": "PC21",
+"t": "approva il PTOF",
+"a": "Consiglio di istituto",
+"n": "art. 3 DPR 275/1999"
+},
+{
+"id": "PC22",
+"t": "approva il programma annuale",
+"a": "Consiglio di istituto",
+"n": "art. 5 D.I. 129/2018"
+},
+{
+"id": "PC23",
+"t": "approva il conto consuntivo",
+"a": "Consiglio di istituto",
+"n": "art. 23 D.I. 129/2018"
+},
+{
+"id": "PC24",
+"t": "adotta il regolamento di istituto",
+"a": "Consiglio di istituto",
+"n": "art. 10 TU"
+},
+{
+"id": "PC25",
+"t": "adatta il calendario scolastico alle esigenze ambientali",
+"a": "Consiglio di istituto",
+"n": "art. 10 TU"
+},
+{
+"id": "PC26",
+"t": "indica i criteri generali per la formazione delle classi",
+"a": "Consiglio di istituto",
+"n": "art. 10 TU"
+},
+{
+"id": "PC27",
+"t": "delibera i criteri per i viaggi di istruzione",
+"a": "Consiglio di istituto",
+"n": "art. 10 TU"
+},
+{
+"id": "PC28",
+"t": "fissa la consistenza massima del fondo economale",
+"a": "Consiglio di istituto",
+"n": "art. 21 D.I. 129/2018"
+},
+{
+"id": "PC29",
+"t": "delibera sull'accettazione di donazioni e legati",
+"a": "Consiglio di istituto",
+"n": "art. 45 D.I. 129/2018"
+},
+{
+"id": "PC30",
+"t": "delibera i criteri e i limiti per l'attività negoziale oltre 10.000 euro",
+"a": "Consiglio di istituto",
+"n": "art. 45 c. 2 D.I. 129/2018"
+},
+{
+"id": "PC31",
+"t": "delibera l'adesione a reti di scuole",
+"a": "Consiglio di istituto",
+"n": "art. 45 D.I. 129/2018"
+},
+{
+"id": "PC32",
+"t": "delibera le sanzioni di allontanamento oltre 15 giorni",
+"a": "Consiglio di istituto",
+"n": "art. 4 DPR 249/1998"
+},
+{
+"id": "PC33",
+"t": "propone al Consiglio il programma annuale",
+"a": "Giunta esecutiva",
+"n": "art. 5 D.I. 129/2018"
+},
+{
+"id": "PC34",
+"t": "prepara i lavori del Consiglio di istituto",
+"a": "Giunta esecutiva",
+"n": "art. 10 TU"
+},
+{
+"id": "PC35",
+"t": "cura l'esecuzione delle delibere del Consiglio",
+"a": "Giunta esecutiva",
+"n": "art. 10 TU"
+},
+{
+"id": "PC36",
+"t": "predispone il conto consuntivo entro il 15 marzo",
+"a": "DSGA",
+"n": "art. 23 D.I. 129/2018"
+},
+{
+"id": "PC37",
+"t": "gestisce il fondo economale per le minute spese",
+"a": "DSGA",
+"n": "art. 21 D.I. 129/2018"
+},
+{
+"id": "PC38",
+"t": "è consegnatario dei beni inventariati",
+"a": "DSGA",
+"n": "art. 30 D.I. 129/2018"
+},
+{
+"id": "PC39",
+"t": "propone il piano delle attività del personale ATA",
+"a": "DSGA",
+"n": "CCNL"
+},
+{
+"id": "PC40",
+"t": "firma i mandati di pagamento insieme al dirigente",
+"a": "DSGA",
+"n": "art. 17 D.I. 129/2018"
+},
+{
+"id": "PC41",
+"t": "redige il PDP dell'alunno con DSA",
+"a": "Consiglio di classe",
+"n": "L. 170/2010, D.M. 5669/2011"
+},
+{
+"id": "PC42",
+"t": "delibera l'ammissione alla classe successiva",
+"a": "Consiglio di classe",
+"n": "D.lgs. 62/2017, DPR 122/2009"
+},
+{
+"id": "PC43",
+"t": "delibera l'allontanamento dell'alunno fino a 15 giorni",
+"a": "Consiglio di classe",
+"n": "art. 4 DPR 249/1998"
+},
+{
+"id": "PC44",
+"t": "elabora il documento del 15 maggio",
+"a": "Consiglio di classe",
+"n": "art. 17 D.lgs. 62/2017"
+},
+{
+"id": "PC45",
+"t": "esprime il parere sul superamento dell'anno di prova",
+"a": "Comitato di valutazione",
+"n": "c. 129 L. 107/2015"
+},
+{
+"id": "PC46",
+"t": "elabora e approva il PEI",
+"a": "GLO",
+"n": "D.lgs. 66/2017"
+},
+{
+"id": "PC47",
+"t": "esprimono il parere di regolarità contabile sul programma annuale",
+"a": "Revisori dei conti",
+"n": "art. 5 D.I. 129/2018"
+},
+{
+"id": "PC48",
+"t": "certificano la compatibilità dei costi della contrattazione d'istituto",
+"a": "Revisori dei conti",
+"n": "art. 40-bis D.lgs. 165/2001"
+},
+{
+"id": "PC49",
+"t": "irroga le sanzioni superiori alla competenza del dirigente (UPD)",
+"a": "Ufficio scolastico regionale",
+"n": "art. 55-bis D.lgs. 165/2001"
+},
+{
+"id": "PC50",
+"t": "valuta il dirigente scolastico e gli assegna l'incarico",
+"a": "Ufficio scolastico regionale",
+"n": "artt. 19 e 25 D.lgs. 165/2001"
+},
+{
+"id": "PC51",
+"t": "nomina il commissario ad acta se il programma annuale non è approvato",
+"a": "Ufficio scolastico regionale",
+"n": "art. 6 D.I. 129/2018"
+},
+{
+"id": "PC52",
+"t": "approva il calendario scolastico",
+"a": "Regione",
+"n": "D.lgs. 112/1998"
+},
+{
+"id": "PC53",
+"t": "approva il piano di dimensionamento della rete scolastica",
+"a": "Regione",
+"n": "D.lgs. 112/1998"
+},
+{
+"id": "PC54",
+"t": "fornisce e mantiene gli edifici scolastici",
+"a": "Ente locale",
+"n": "L. 23/1996"
+}
+]
+},
+"numeri": {
+"nome": "Numeri e termini",
+"desc": "Scadenze, soglie, percentuali",
+"items": [
+{
+"id": "PN1",
+"t": "Termine per approvare il programma annuale",
+"a": "31 dicembre",
+"d": [
+"30 novembre",
+"31 gennaio",
+"31 ottobre"
+]
+},
+{
+"id": "PN2",
+"t": "Proposta del programma annuale al Consiglio",
+"a": "30 novembre",
+"d": [
+"31 ottobre",
+"31 dicembre",
+"15 dicembre"
+]
+},
+{
+"id": "PN3",
+"t": "Verifica del programma annuale da parte del Consiglio",
+"a": "30 giugno",
+"d": [
+"31 maggio",
+"31 agosto",
+"30 aprile"
+]
+},
+{
+"id": "PN4",
+"t": "Conto consuntivo: predisposizione del DSGA",
+"a": "15 marzo",
+"d": [
+"30 aprile",
+"31 marzo",
+"15 aprile"
+]
+},
+{
+"id": "PN5",
+"t": "Conto consuntivo: approvazione del Consiglio",
+"a": "30 aprile",
+"d": [
+"31 maggio",
+"15 aprile",
+"30 giugno"
+]
+},
+{
+"id": "PN6",
+"t": "Fondo di riserva, percentuale massima della dotazione ordinaria",
+"a": "10%",
+"d": [
+"5%",
+"15%",
+"20%"
+]
+},
+{
+"id": "PN7",
+"t": "Esercizio provvisorio della scuola, limite mensile",
+"a": "1/12",
+"d": [
+"1/10",
+"1/6",
+"1/4"
+]
+},
+{
+"id": "PN8",
+"t": "Ricognizione dei beni inventariati",
+"a": "ogni 5 anni",
+"d": [
+"ogni 10 anni",
+"ogni 3 anni",
+"ogni anno"
+]
+},
+{
+"id": "PN9",
+"t": "Affidamento diretto, servizi e forniture: sotto",
+"a": "140.000 euro",
+"d": [
+"150.000 euro",
+"40.000 euro",
+"215.000 euro"
+]
+},
+{
+"id": "PN10",
+"t": "Affidamento diretto, lavori: sotto",
+"a": "150.000 euro",
+"d": [
+"140.000 euro",
+"200.000 euro",
+"1.000.000 euro"
+]
+},
+{
+"id": "PN11",
+"t": "Procedimento amministrativo, termine generale",
+"a": "30 giorni",
+"d": [
+"60 giorni",
+"90 giorni",
+"20 giorni"
+]
+},
+{
+"id": "PN12",
+"t": "Preavviso di rigetto: tempo per le osservazioni",
+"a": "10 giorni",
+"d": [
+"15 giorni",
+"30 giorni",
+"5 giorni"
+]
+},
+{
+"id": "PN13",
+"t": "Annullamento d'ufficio che attribuisce vantaggi economici: entro",
+"a": "6 mesi",
+"d": [
+"12 mesi",
+"18 mesi",
+"3 mesi"
+]
+},
+{
+"id": "PN14",
+"t": "Accesso agli atti: silenzio-rigetto dopo",
+"a": "30 giorni",
+"d": [
+"60 giorni",
+"90 giorni",
+"10 giorni"
+]
+},
+{
+"id": "PN15",
+"t": "Ricorso al TAR",
+"a": "60 giorni",
+"d": [
+"120 giorni",
+"30 giorni",
+"90 giorni"
+]
+},
+{
+"id": "PN16",
+"t": "Ricorso straordinario al Presidente della Repubblica",
+"a": "120 giorni",
+"d": [
+"60 giorni",
+"90 giorni",
+"180 giorni"
+]
+},
+{
+"id": "PN17",
+"t": "Contestazione disciplinare dalla notizia dei fatti",
+"a": "30 giorni",
+"d": [
+"20 giorni",
+"60 giorni",
+"10 giorni"
+]
+},
+{
+"id": "PN18",
+"t": "Preavviso minimo per l'audizione disciplinare",
+"a": "20 giorni",
+"d": [
+"10 giorni",
+"30 giorni",
+"15 giorni"
+]
+},
+{
+"id": "PN19",
+"t": "Conclusione del procedimento disciplinare",
+"a": "120 giorni",
+"d": [
+"90 giorni",
+"60 giorni",
+"180 giorni"
+]
+},
+{
+"id": "PN20",
+"t": "Sospensione cautelare per falsa presenza in flagranza",
+"a": "48 ore",
+"d": [
+"24 ore",
+"72 ore",
+"5 giorni"
+]
+},
+{
+"id": "PN21",
+"t": "Notifica al Garante di una violazione dei dati",
+"a": "72 ore",
+"d": [
+"48 ore",
+"24 ore",
+"5 giorni"
+]
+},
+{
+"id": "PN22",
+"t": "Durata del Consiglio di istituto",
+"a": "3 anni",
+"d": [
+"1 anno",
+"5 anni",
+"2 anni"
+]
+},
+{
+"id": "PN23",
+"t": "Componenti del Consiglio di istituto oltre 500 alunni",
+"a": "19",
+"d": [
+"14",
+"21",
+"16"
+]
+},
+{
+"id": "PN24",
+"t": "Componenti del Consiglio di istituto fino a 500 alunni",
+"a": "14",
+"d": [
+"19",
+"12",
+"16"
+]
+},
+{
+"id": "PN25",
+"t": "Frequenza minima per la validità dell'anno",
+"a": "3/4 del monte ore",
+"d": [
+"2/3 del monte ore",
+"4/5 del monte ore",
+"1/2 del monte ore"
+]
+},
+{
+"id": "PN26",
+"t": "Educazione civica, ore annue minime",
+"a": "33",
+"d": [
+"30",
+"40",
+"66"
+]
+},
+{
+"id": "PN27",
+"t": "Orientamento nella secondaria, ore annue",
+"a": "30",
+"d": [
+"33",
+"20",
+"15"
+]
+},
+{
+"id": "PN28",
+"t": "Formazione scuola-lavoro nei licei, ore minime nel triennio",
+"a": "90",
+"d": [
+"150",
+"210",
+"200"
+]
+},
+{
+"id": "PN29",
+"t": "Formazione scuola-lavoro nei tecnici, ore minime nel triennio",
+"a": "150",
+"d": [
+"90",
+"210",
+"400"
+]
+},
+{
+"id": "PN30",
+"t": "Formazione scuola-lavoro nei professionali, ore minime nel triennio",
+"a": "210",
+"d": [
+"150",
+"400",
+"180"
+]
+},
+{
+"id": "PN31",
+"t": "Anno di prova: giorni di servizio",
+"a": "180",
+"d": [
+"120",
+"150",
+"200"
+]
+},
+{
+"id": "PN32",
+"t": "Anno di prova: giorni di attività didattica",
+"a": "120",
+"d": [
+"180",
+"90",
+"150"
+]
+},
+{
+"id": "PN33",
+"t": "Anno di prova: ore di formazione",
+"a": "50",
+"d": [
+"40",
+"25",
+"100"
+]
+},
+{
+"id": "PN34",
+"t": "Attività funzionali collegiali: ore massime per ciascuno dei due blocchi",
+"a": "40",
+"d": [
+"80",
+"20",
+"50"
+]
+},
+{
+"id": "PN35",
+"t": "Permessi per lutto, per evento",
+"a": "3 giorni",
+"d": [
+"5 giorni",
+"2 giorni",
+"8 giorni"
+]
+},
+{
+"id": "PN36",
+"t": "Permesso per matrimonio",
+"a": "15 giorni",
+"d": [
+"10 giorni",
+"30 giorni",
+"8 giorni"
+]
+},
+{
+"id": "PN37",
+"t": "Permesso breve del docente, massimo al giorno",
+"a": "2 ore",
+"d": [
+"1 ora",
+"3 ore",
+"4 ore"
+]
+},
+{
+"id": "PN38",
+"t": "Recupero dei permessi brevi entro",
+"a": "2 mesi",
+"d": [
+"1 mese",
+"3 mesi",
+"fine anno scolastico"
+]
+},
+{
+"id": "PN39",
+"t": "Staff del dirigente nell'organico dell'autonomia",
+"a": "fino al 10%",
+"d": [
+"fino al 5%",
+"fino al 15%",
+"fino al 20%"
+]
+},
+{
+"id": "PN40",
+"t": "Quota di curricolo rimessa all'autonomia",
+"a": "20%",
+"d": [
+"10%",
+"30%",
+"15%"
+]
+},
+{
+"id": "PN41",
+"t": "Credito scolastico massimo nel triennio",
+"a": "40 punti",
+"d": [
+"25 punti",
+"30 punti",
+"60 punti"
+]
+},
+{
+"id": "PN42",
+"t": "Quota di alunni non italiani per classe, limite orientativo",
+"a": "30%",
+"d": [
+"20%",
+"25%",
+"50%"
+]
+},
+{
+"id": "PN43",
+"t": "Livelli EQF",
+"a": "8",
+"d": [
+"6",
+"7",
+"10"
+]
+},
+{
+"id": "PN44",
+"t": "Competenze chiave europee",
+"a": "8",
+"d": [
+"6",
+"5",
+"7"
+]
+},
+{
+"id": "PN45",
+"t": "Abbandono precoce: traguardo UE 2030",
+"a": "sotto il 9%",
+"d": [
+"sotto il 10%",
+"sotto il 15%",
+"sotto il 5%"
+]
+},
+{
+"id": "PN46",
+"t": "Istruzione obbligatoria in Francia da",
+"a": "3 anni",
+"d": [
+"6 anni",
+"5 anni",
+"4 anni"
+]
+},
+{
+"id": "PN47",
+"t": "Istruzione obbligatoria in Spagna fino a",
+"a": "16 anni",
+"d": [
+"18 anni",
+"15 anni",
+"14 anni"
+]
+},
+{
+"id": "PN48",
+"t": "Preselettiva 2024: minuti per 50 quesiti",
+"a": "75",
+"d": [
+"60",
+"90",
+"100"
+]
+},
+{
+"id": "PN49",
+"t": "Preselettiva 2024: ultimo punteggio ammesso in Veneto",
+"a": "35",
+"d": [
+"30",
+"40",
+"38"
+]
+},
+{
+"id": "PN50",
+"t": "Prova scritta: punteggio minimo",
+"a": "70/100",
+"d": [
+"60/100",
+"75/100",
+"80/100"
+]
+}
+]
+},
+"norme": {
+"nome": "Norma lampo",
+"desc": "Abbina la fonte al contenuto",
+"items": [
+{
+"id": "PR1",
+"t": "DPR 275/1999",
+"a": "Autonomia delle istituzioni scolastiche"
+},
+{
+"id": "PR2",
+"t": "L. 59/1997, art. 21",
+"a": "Attribuzione dell'autonomia e della personalità giuridica alle scuole"
+},
+{
+"id": "PR3",
+"t": "L. 107/2015",
+"a": "La \"Buona Scuola\": organico dell'autonomia e PTOF triennale"
+},
+{
+"id": "PR4",
+"t": "D.lgs. 165/2001",
+"a": "Testo unico del pubblico impiego"
+},
+{
+"id": "PR5",
+"t": "D.lgs. 165/2001, art. 25",
+"a": "Compiti del dirigente scolastico"
+},
+{
+"id": "PR6",
+"t": "D.lgs. 297/1994",
+"a": "Testo unico della scuola: organi collegiali"
+},
+{
+"id": "PR7",
+"t": "D.I. 129/2018",
+"a": "Gestione amministrativo-contabile delle scuole"
+},
+{
+"id": "PR8",
+"t": "D.lgs. 36/2023",
+"a": "Codice dei contratti pubblici"
+},
+{
+"id": "PR9",
+"t": "D.lgs. 81/2008",
+"a": "Sicurezza nei luoghi di lavoro"
+},
+{
+"id": "PR10",
+"t": "D.lgs. 62/2017",
+"a": "Valutazione degli apprendimenti ed esami di Stato"
+},
+{
+"id": "PR11",
+"t": "D.lgs. 66/2017",
+"a": "Inclusione degli studenti con disabilità"
+},
+{
+"id": "PR12",
+"t": "D.lgs. 61/2017",
+"a": "Istruzione professionale"
+},
+{
+"id": "PR13",
+"t": "D.lgs. 65/2017",
+"a": "Sistema integrato da zero a sei anni"
+},
+{
+"id": "PR14",
+"t": "D.lgs. 60/2017",
+"a": "Promozione della cultura umanistica e della creatività"
+},
+{
+"id": "PR15",
+"t": "D.lgs. 63/2017",
+"a": "Diritto allo studio"
+},
+{
+"id": "PR16",
+"t": "D.lgs. 59/2017",
+"a": "Formazione iniziale e accesso al ruolo dei docenti della secondaria"
+},
+{
+"id": "PR17",
+"t": "L. 104/1992",
+"a": "Diritti delle persone con disabilità"
+},
+{
+"id": "PR18",
+"t": "L. 170/2010",
+"a": "Disturbi specifici di apprendimento"
+},
+{
+"id": "PR19",
+"t": "L. 92/2019",
+"a": "Educazione civica"
+},
+{
+"id": "PR20",
+"t": "L. 71/2017",
+"a": "Contrasto al bullismo e al cyberbullismo"
+},
+{
+"id": "PR21",
+"t": "L. 62/2000",
+"a": "Parità scolastica"
+},
+{
+"id": "PR22",
+"t": "L. 296/2006, c. 622",
+"a": "Obbligo di istruzione per dieci anni"
+},
+{
+"id": "PR23",
+"t": "L. 53/2003",
+"a": "Riforma Moratti: norme generali sull'istruzione"
+},
+{
+"id": "PR24",
+"t": "D.lgs. 226/2005",
+"a": "Secondo ciclo e percorsi di istruzione e formazione professionale"
+},
+{
+"id": "PR25",
+"t": "DPR 80/2013",
+"a": "Sistema nazionale di valutazione"
+},
+{
+"id": "PR26",
+"t": "DPR 249/1998",
+"a": "Statuto delle studentesse e degli studenti"
+},
+{
+"id": "PR27",
+"t": "DPR 263/2012",
+"a": "Centri provinciali per l'istruzione degli adulti"
+},
+{
+"id": "PR28",
+"t": "DPR 81/2009",
+"a": "Formazione delle classi e dimensionamento"
+},
+{
+"id": "PR29",
+"t": "DPR 89/2009",
+"a": "Ordinamenti di infanzia e primo ciclo"
+},
+{
+"id": "PR30",
+"t": "DPR 87/2010",
+"a": "Primo riordino degli istituti professionali"
+},
+{
+"id": "PR31",
+"t": "DPR 88/2010",
+"a": "Riordino degli istituti tecnici"
+},
+{
+"id": "PR32",
+"t": "DPR 89/2010",
+"a": "Riordino dei licei"
+},
+{
+"id": "PR33",
+"t": "DPR 52/2013",
+"a": "Sezioni a indirizzo sportivo del liceo scientifico"
+},
+{
+"id": "PR34",
+"t": "DPR 62/2013",
+"a": "Codice di comportamento dei dipendenti pubblici"
+},
+{
+"id": "PR35",
+"t": "L. 241/1990",
+"a": "Procedimento amministrativo e accesso agli atti"
+},
+{
+"id": "PR36",
+"t": "D.lgs. 33/2013",
+"a": "Trasparenza e accesso civico"
+},
+{
+"id": "PR37",
+"t": "L. 190/2012",
+"a": "Prevenzione della corruzione"
+},
+{
+"id": "PR38",
+"t": "D.lgs. 24/2023",
+"a": "Tutela di chi segnala illeciti"
+},
+{
+"id": "PR39",
+"t": "Reg. UE 2016/679",
+"a": "Protezione dei dati personali"
+},
+{
+"id": "PR40",
+"t": "L. 146/1990",
+"a": "Sciopero nei servizi pubblici essenziali"
+},
+{
+"id": "PR41",
+"t": "D.lgs. 151/2001",
+"a": "Tutela della maternità e della paternità"
+},
+{
+"id": "PR42",
+"t": "D.M. 328/2022",
+"a": "Linee guida per l'orientamento"
+},
+{
+"id": "PR43",
+"t": "D.M. 161/2022",
+"a": "Piano Scuola 4.0"
+},
+{
+"id": "PR44",
+"t": "D.M. 47/2025",
+"a": "Valutazione dei dirigenti scolastici"
+},
+{
+"id": "PR45",
+"t": "D.M. 194/2022",
+"a": "Regolamento del concorso per dirigenti scolastici"
+},
+{
+"id": "PR46",
+"t": "L. 150/2024",
+"a": "Voto di comportamento e giudizi sintetici alla primaria"
+},
+{
+"id": "PR47",
+"t": "L. 121/2024",
+"a": "Filiera tecnologico-professionale 4+2"
+},
+{
+"id": "PR48",
+"t": "L. 99/2022",
+"a": "ITS Academy"
+},
+{
+"id": "PR49",
+"t": "L. 22/2025",
+"a": "Competenze non cognitive e trasversali"
+},
+{
+"id": "PR50",
+"t": "L. 182/2025",
+"a": "Annullamento d'ufficio ridotto a sei mesi"
+},
+{
+"id": "PR51",
+"t": "L. 312/1980, art. 61",
+"a": "Responsabilità del personale scolastico solo per dolo o colpa grave"
+},
+{
+"id": "PR52",
+"t": "Art. 2048 c.c.",
+"a": "Responsabilità di genitori e precettori"
+},
+{
+"id": "PR53",
+"t": "Art. 2043 c.c.",
+"a": "Risarcimento per fatto illecito"
+},
+{
+"id": "PR54",
+"t": "Art. 331 c.p.p.",
+"a": "Obbligo di denuncia del pubblico ufficiale"
+},
+{
+"id": "PR55",
+"t": "Art. 33 Cost.",
+"a": "Libertà di insegnamento e scuole paritarie"
+},
+{
+"id": "PR56",
+"t": "Art. 34 Cost.",
+"a": "Scuola aperta a tutti, capaci e meritevoli"
+},
+{
+"id": "PR57",
+"t": "Art. 97 Cost.",
+"a": "Buon andamento e imparzialità dell'amministrazione"
+},
+{
+"id": "PR58",
+"t": "Art. 117 Cost.",
+"a": "Riparto delle competenze tra Stato e Regioni"
+},
+{
+"id": "PR59",
+"t": "Art. 118 Cost.",
+"a": "Sussidiarietà, differenziazione, adeguatezza"
+},
+{
+"id": "PR60",
+"t": "Artt. 165-166 TFUE",
+"a": "Competenza di sostegno dell'UE su istruzione e formazione"
+}
+]
+},
+"autori": {
+"nome": "Chi l'ha detto?",
+"desc": "Teorie organizzative e autori",
+"items": [
+{
+"id": "PA1",
+"t": "Organizzazione scientifica del lavoro, one best way",
+"a": "Taylor"
+},
+{
+"id": "PA2",
+"t": "Le funzioni della direzione amministrativa",
+"a": "Fayol"
+},
+{
+"id": "PA3",
+"t": "Burocrazia e potere legale-razionale",
+"a": "Weber"
+},
+{
+"id": "PA4",
+"t": "Esperimenti di Hawthorne e relazioni umane",
+"a": "Mayo"
+},
+{
+"id": "PA5",
+"t": "Gerarchia dei bisogni",
+"a": "Maslow"
+},
+{
+"id": "PA6",
+"t": "Fattori igienici e motivanti",
+"a": "Herzberg"
+},
+{
+"id": "PA7",
+"t": "Teoria X e teoria Y",
+"a": "McGregor"
+},
+{
+"id": "PA8",
+"t": "Bisogni di successo, affiliazione e potere",
+"a": "McClelland"
+},
+{
+"id": "PA9",
+"t": "Teoria dell'aspettativa",
+"a": "Vroom"
+},
+{
+"id": "PA10",
+"t": "Teoria dell'equità",
+"a": "Adams"
+},
+{
+"id": "PA11",
+"t": "Autodeterminazione: autonomia, competenza, relazione",
+"a": "Deci e Ryan"
+},
+{
+"id": "PA12",
+"t": "Definizione degli obiettivi (goal setting)",
+"a": "Locke e Latham"
+},
+{
+"id": "PA13",
+"t": "Razionalità limitata",
+"a": "Simon"
+},
+{
+"id": "PA14",
+"t": "Modello del bidone della spazzatura",
+"a": "Cohen, March e Olsen"
+},
+{
+"id": "PA15",
+"t": "Legami deboli e sensemaking",
+"a": "Weick"
+},
+{
+"id": "PA16",
+"t": "Burocrazia professionale e configurazioni organizzative",
+"a": "Mintzberg"
+},
+{
+"id": "PA17",
+"t": "Cultura organizzativa su tre livelli",
+"a": "Schein"
+},
+{
+"id": "PA18",
+"t": "Learning organization e quinta disciplina",
+"a": "Senge"
+},
+{
+"id": "PA19",
+"t": "Stili autoritario, democratico, permissivo; dinamica dei gruppi",
+"a": "Lewin"
+},
+{
+"id": "PA20",
+"t": "Forming, storming, norming, performing",
+"a": "Tuckman"
+},
+{
+"id": "PA21",
+"t": "Griglia persone-produzione",
+"a": "Blake e Mouton"
+},
+{
+"id": "PA22",
+"t": "Leadership situazionale",
+"a": "Hersey e Blanchard"
+},
+{
+"id": "PA23",
+"t": "Modello della contingenza",
+"a": "Fiedler"
+},
+{
+"id": "PA24",
+"t": "Leadership trasformazionale",
+"a": "Burns e Bass"
+},
+{
+"id": "PA25",
+"t": "Intelligenza emotiva e sei stili di leadership",
+"a": "Goleman"
+},
+{
+"id": "PA26",
+"t": "Servant leadership",
+"a": "Greenleaf"
+},
+{
+"id": "PA27",
+"t": "Leadership distribuita",
+"a": "Spillane"
+},
+{
+"id": "PA28",
+"t": "Leadership per l'apprendimento (instructional)",
+"a": "Hallinger e Murphy"
+},
+{
+"id": "PA29",
+"t": "Ciclo PDCA e 14 punti della qualità",
+"a": "Deming"
+},
+{
+"id": "PA30",
+"t": "Cinque stili di gestione del conflitto",
+"a": "Thomas e Kilmann"
+},
+{
+"id": "PA31",
+"t": "Assiomi della comunicazione",
+"a": "Watzlawick"
+},
+{
+"id": "PA32",
+"t": "Dimensioni del burnout",
+"a": "Maslach"
+},
+{
+"id": "PA33",
+"t": "Sindrome generale di adattamento",
+"a": "Selye"
+},
+{
+"id": "PA34",
+"t": "Modello richieste-controllo",
+"a": "Karasek"
+}
+]
+}
+}

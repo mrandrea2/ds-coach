@@ -3,6 +3,8 @@ import { useStore, update, exportData, importData, resetAll, setKey } from '../l
 import { useContent } from '../App.jsx';
 import { lessonPace } from '../lib/planner.js';
 import { FontSize } from '../components.jsx';
+import { SOGLIE } from '../lib/stima.js';
+import { syncStato, syncSub, sincronizza } from '../lib/sync.js';
 
 const GG = ['', 'Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab', 'Dom'];
 
@@ -11,6 +13,7 @@ export default function Impostazioni() {
   const content = useContent();
   const p = lessonPace(content, s);
   const [msg, setMsg] = useState('');
+  const sy = React.useSyncExternalStore(syncSub, syncStato);
   const set = (k, v) => update(x => { x.settings[k] = v; });
   const download = () => {
     const blob = new Blob([exportData()], { type: 'application/json' });
@@ -18,7 +21,7 @@ export default function Impostazioni() {
   };
   const upload = e => {
     const f = e.target.files[0]; if (!f) return;
-    f.text().then(t => { try { importData(t); setMsg('Backup ripristinato.'); } catch { setMsg('File non valido.'); } });
+    f.text().then(t => { try { importData(t); setMsg('Progressi del file uniti a quelli di questo dispositivo.'); } catch { setMsg('File non valido.'); } });
   };
   return (
     <div>
@@ -27,6 +30,9 @@ export default function Impostazioni() {
         <div className="fsrow">Dimensione del testo <FontSize value={s.settings.fontScale || 1.12} onChange={v => set('fontScale', v)} /></div>
         <label>Data obiettivo della prova (stima, finché non esce il bando)
           <input type="date" value={s.settings.examDate} onChange={e => set('examDate', e.target.value)} />
+        </label>
+        <label>Regione del concorso (per la soglia della preselettiva)
+          <select value={s.settings.regione} onChange={e => set('regione', e.target.value)}>{Object.keys(SOGLIE).sort().map(r => <option key={r}>{r}</option>)}</select>
         </label>
         <label>Lezioni nuove al giorno (0 = automatico: ora {p.auto})
           <input type="number" min="0" max="6" value={s.settings.newPerDay} onChange={e => set('newPerDay', +e.target.value)} />
@@ -40,8 +46,13 @@ export default function Impostazioni() {
           ))}</div>
         </div>
       </div>
-      <h2>Dati</h2>
-      <p className="small muted">I progressi sono salvati in questo browser. Per usarli su un altro dispositivo, scarica il backup e caricalo lì. Fallo ogni tanto anche come sicurezza.</p>
+      <h2>PC e telefono</h2>
+      {sy.on
+        ? <div className="card"><b>Progressi sincronizzati</b><p className="small muted">Ultimo aggiornamento: {sy.at ? new Date(sy.at).toLocaleString('it-IT', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : 'in corso'}. Quello che fai su un dispositivo compare anche sull'altro.</p><button className="btn" onClick={sincronizza}>Sincronizza adesso</button></div>
+        : <div className="card"><b>Sincronizzazione spenta</b><p className="small muted">Adesso PC e telefono hanno progressi separati. Per unirli serve un archivio privato su Vercel: progetto ds-coach, scheda Storage, crea un Blob con accesso privato e collegalo al progetto, poi rilancia il deploy. Da lì in avanti l'app fa tutto da sola.</p></div>}
+      {sy.err && <p className="err small">{sy.err}</p>}
+      <h2>Copia di sicurezza</h2>
+      <p className="small muted">Un file con tutti i tuoi progressi. {!sy.on && 'Puoi anche usarlo per portarli su un altro dispositivo.'}</p>
       <div className="row">
         <button className="btn" onClick={download}>Scarica backup</button>
         <label className="btn">Carica backup<input type="file" accept="application/json" onChange={upload} hidden /></label>

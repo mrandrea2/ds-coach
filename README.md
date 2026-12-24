@@ -68,3 +68,11 @@ APP_PASSWORD=prova ANTHROPIC_API_KEY=sk-... node tools/devserver.mjs   # http://
 ```
 
 Per rigenerare `content.json` dai testi sorgente: `python3 tools/build_content.py tools/data/raw tools/data <giannelli.txt> tools/extra content/content.json` (il testo del volume Giannelli non è nel repository: le 150 tracce sono già dentro content.json).
+
+
+## Novità dicembre 2026
+
+- **Formato d'esame corretto** secondo D.M. 194/2022 (artt. 6-9) e bando D.D.G. 2788/2023: 5 quesiti aperti (16 punti) + 2 testi in inglese (20 punti), al computer; preselettiva 6 quesiti per area + 2 sull'area I.
+- **Contenuti**: `content/inglese.json` (testi B2), `content/palestra.json` (gioco lampo), `content/prove.json` (tracce, casi, schemi, informatica). Si rigenerano con gli script in `tools/extra/*_src.py`; i quiz con `tools/importa_quiz.py`.
+- **Sincronizzazione** (`api/sync.js`): si accende da sola quando al progetto Vercel è collegato un archivio Blob privato. Senza archivio l'app salva solo sul dispositivo.
+- **Senza credito API** funzionano studio, ripasso, simulazioni, griglie e ascolto; si fermano coach e aggiornamento automatico del lunedì.

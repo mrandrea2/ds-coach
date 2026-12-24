@@ -138,3 +138,44 @@ export function areaStats(content, s) {
   });
   return out;
 }
+
+
+// ---- Piano del giorno a tappe, in base al tempo che hai ----
+export const MINUTI = [15, 30, 60];
+const giorniDa = (arr, d) => (arr && arr.length ? daysBetween(arr[arr.length - 1].date, d) : 99);
+
+export function provaDelGiorno(s, lunga) {
+  const d = today();
+  const c = [
+    { k: 'inglese', t: 'Un testo in inglese', p: '5 domande, 12 minuti. Vale fino a 20 punti su 100 allo scritto.', href: '#/inglese', x: giorniDa(s.inglese, d) / 4 },
+    { k: 'orale', t: 'Un caso per l\'orale', p: '3 minuti per pensare, 5 per rispondere ad alta voce.', href: '#/orale', x: giorniDa(s.orale, d) / 4 - 0.01 },
+  ];
+  if (lunga) {
+    c.push({ k: 'scritto', t: 'Un quesito dello scritto', p: '30 minuti a tempo, poi la griglia vera da 16 punti.', href: '#/scritto', x: giorniDa(s.scritto, d) / 7 });
+    c.push({ k: 'sim', t: 'Simulazione da 50 quesiti', p: '75 minuti, ripartizione del bando.', href: '#/sim', x: giorniDa(s.sims, d) / 14 });
+  }
+  return c.sort((a, b) => b.x - a.x)[0];
+}
+
+export function tappe(content, s, plan = todayPlan(content, s)) {
+  const d = today(), g = s.days[d] || {}, min = s.settings.minutiOggi || 30;
+  const L = id => content.lessons.find(l => l.id === id);
+  const out = [];
+  out.push({ k: 'lampo', t: 'Riscaldamento lampo', p: 'Un minuto su chi decide, numeri, norme e autori.', min: 2, href: '#/palestra', done: (g.lampo || 0) > 0 });
+  const obiettivo = min === 15 ? 20 : min === 30 ? 12 : 25, coda = plan.due.length + plan.news.length;
+  if (coda || g.ans) out.push({ k: 'ripasso', t: 'Ripasso misto', p: coda ? `${plan.due.length} da consolidare, ${plan.news.length} nuovi` : 'Coda vuota', min: Math.max(3, Math.round(Math.min(coda, obiettivo) * 0.6)), href: `#/ripasso?n=${obiettivo}`, done: !coda || (g.ripasso || 0) >= obiettivo });
+  const pr = min >= 60 ? provaDelGiorno(s, true) : null, lunga = pr && !g.prova && (pr.k === 'scritto' || pr.k === 'sim');
+  if (min >= 60 && !lunga) {
+    const r = plan.lessonReviews[0];
+    if (r && !(g.reviews > 0)) out.push({ k: 'richiamo', t: 'Richiama una lezione', p: r.title, min: 6, href: `#/lezione/${r.id}?ripasso`, done: false });
+    else if (g.reviews > 0) out.push({ k: 'richiamo', t: 'Richiama una lezione', p: 'Fatto', min: 6, href: '#/percorso', done: true });
+  }
+  if (min >= 30 && !lunga) {
+    const nx = curriculum(content).find(id => !s.lessons[id]?.readAt), l = nx && L(nx);
+    if ((g.lessons || 0) > 0) out.push({ k: 'lezione', t: 'Lezione nuova', p: 'Fatta', min: 25, href: '#/percorso', done: true });
+    else if (l) out.push({ k: 'lezione', t: 'Lezione nuova', p: l.title, min: Math.max(5, Math.round((content.ext?.[nx] || l.words) / 180)), href: `#/lezione/${nx}`, done: false });
+  }
+  if (pr) out.push({ k: 'prova', t: g.prova ? 'Prova del giorno' : pr.t, p: g.prova ? 'Fatta' : pr.p, min: pr.k === 'sim' ? 75 : pr.k === 'scritto' ? 30 : 12, href: pr.href, done: !!g.prova });
+  return out;
+}
+export const prossimaTappa = (content, s) => tappe(content, s).find(t => !t.done);

@@ -8,3 +8,4 @@ export const daysBetween = (a, b) => Math.round((new Date(b + 'T12:00:00') - new
 export const shuffle = a => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
 export const itDate = iso => iso ? new Date(iso + (iso.length === 10 ? 'T12:00:00' : '')).toLocaleDateString('it-IT', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
 export const pct = (a, b) => b ? Math.round((a / b) * 100) : 0;
+export const mancano = n => (n === 1 ? 'Manca un punto' : `Mancano ${n} punti`);

@@ -180,7 +180,7 @@
         { "t": "Termine", "d": "30 giorni (90/180)", "lesson": "M5-12" },
         { "t": "Partecipazione", "d": "Avvio (art. 7), preavviso di rigetto 10 giorni (art. 10-bis)", "lesson": "M5-03" },
         { "t": "Vizi", "d": "Nullità (21-septies), annullabilità (21-octies)", "lesson": "M5-03" },
-        { "t": "Autotutela", "d": "Revoca ex nunc; annullamento d'ufficio entro 12 mesi", "lesson": "M5-12" },
+        { "t": "Autotutela", "d": "Revoca ex nunc; annullamento d'ufficio entro 6 mesi (L. 182/2025)", "lesson": "M5-12" },
         { "t": "Accesso", "d": "30 giorni, silenzio-rigetto, ricorso 30 giorni", "lesson": "M5-12" }
       ]},
       { "id": "giur", "label": "Giudici e ricorsi", "lessons": ["M5-04", "M5-07"], "nodes": [

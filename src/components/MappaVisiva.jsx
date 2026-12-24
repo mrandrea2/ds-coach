@@ -229,7 +229,7 @@ export function MappaPage({ mod, flag }) {
   if (!content.mappe?.[mod]) return <p>Mappa non disponibile. <a href="#/percorso">Torna al percorso</a></p>;
   return (
     <div>
-      <a href={`#/percorso/${mod}`} className="back">← {m?.title}</a>
+      <a href={`#/percorso/${mod}`} className="back">{m?.title}</a>
       <div className="tag" style={{ color: m?.color }}>{m?.short} · mappa visiva</div>
       <h1>{sintesi ? 'Mappa di sintesi' : 'Mappa visiva'}: {content.mappe[mod].center}</h1>
       <p className="small muted">

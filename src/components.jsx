@@ -54,27 +54,26 @@ export function useCoach() {
   const [err, setErr] = useState('');
   const run = async (mode, payload) => {
     setBusy(true); setErr('');
-    try { return await coach(mode, payload); } catch (e) { setErr(e.message); return null; } finally { setBusy(false); }
+    try { return await coach(mode, payload); } catch (e) { setErr(/credit balance|too low/i.test(e.message) ? 'Il credito API è esaurito, quindi il coach non può rispondere. Ricaricalo su console.anthropic.com (Billing) oppure usa «Correggi con Claude», che passa dal tuo abbonamento.' : e.message); return null; } finally { setBusy(false); }
   };
   return { busy, err, run };
 }
 
 export const Spinner = ({ label = 'Il coach sta scrivendo…' }) => <div className="spinner"><i /> {label}</div>;
 
-export function Timer({ seconds, running, onEnd }) {
+export function Timer({ seconds, running, onEnd, fine }) {
+  // conta sull'orologio, non sui tick: resta preciso anche con lo schermo spento
   const [left, setLeft] = useState(seconds);
-  const ref = useRef();
-  useEffect(() => { setLeft(seconds); }, [seconds]);
+  const fin = useRef(null), cb = useRef(onEnd); cb.current = onEnd;
   useEffect(() => {
     if (!running) return;
-    ref.current = setInterval(() => setLeft(l => {
-      if (l <= 1) { clearInterval(ref.current); onEnd && onEnd(); return 0; }
-      return l - 1;
-    }), 1000);
-    return () => clearInterval(ref.current);
-  }, [running]);
-  const m = Math.floor(left / 60), s = left % 60;
-  return <span className={'timer' + (left < 300 ? ' low' : '')}>{m}:{String(s).padStart(2, '0')}</span>;
+    fin.current = fine || Date.now() + left * 1000;
+    const f = () => { const l = Math.max(0, Math.round((fin.current - Date.now()) / 1000)); setLeft(l); if (l <= 0) { clearInterval(id); cb.current && cb.current(); } };
+    const id = setInterval(f, 500); f();
+    return () => clearInterval(id);
+  }, [running, fine]);
+  const h = Math.floor(left / 3600), m = Math.floor((left % 3600) / 60), s = left % 60;
+  return <span className={'timer' + (left < Math.min(300, seconds * 0.2) ? ' low' : '')}>{h ? `${h}:${String(m).padStart(2, '0')}` : m}:{String(s).padStart(2, '0')}</span>;
 }
 
 // Un quesito a scelta multipla con feedback immediato
@@ -87,6 +86,10 @@ export function QuizCard({ q, onAnswer, showArea, areas, examMode }) {
     setPick(i);
     if (examMode) onAnswer(i === q.c, i);
   };
+  useEffect(() => {
+    const f = e => { if (/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return; const n = '1234'.indexOf(e.key); if (n >= 0 && n < order.length && !answered) choose(order[n]); else if (e.key === 'Enter' && answered && !examMode) { e.preventDefault(); onAnswer(pick === q.c, pick); } };
+    window.addEventListener('keydown', f); return () => window.removeEventListener('keydown', f);
+  });
   return (
     <div className="card quiz">
       {showArea && <div className="tag">{areas?.[q.area] || ''}{q.gen ? ' · generato dal coach' : ''}</div>}
@@ -102,8 +105,11 @@ export function QuizCard({ q, onAnswer, showArea, areas, examMode }) {
       {answered && !examMode && (
         <div className={'fb pop ' + (pick === q.c ? 'ok' : 'ko')}>
           <b>{pick === q.c ? 'Esatto.' : 'Non è così.'}</b> {q.e}
-          {q.t && <div className="trap"><b>Trappola:</b> {q.t}</div>}
-          <button className="btn primary" onClick={() => onAnswer(pick === q.c, pick)}>Avanti →</button>
+          {q.t && <div className="trap"><b>Attenzione:</b> {q.t}</div>}
+          <div className="row">
+            <button className="btn primary" onClick={() => onAnswer(pick === q.c, pick)}>Avanti</button>
+            {pick === q.c && <button className="btn quieto" onClick={() => onAnswer(true, pick, true)}>Ho tirato a indovinare</button>}
+          </div>
         </div>
       )}
     </div>
@@ -137,3 +143,9 @@ export function FlashCard({ c, onGrade }) {
 }
 
 export const Empty = ({ children }) => <div className="card empty">{children}</div>;
+
+export function Confetti() {
+  if (typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches) return null;
+  const col = ['#e76f51', '#14213d', '#d98e04', '#2e7d4f', '#8fb0d9'];
+  return <div className="confetti" aria-hidden="true">{Array.from({ length: 46 }, (_, i) => <i key={i} style={{ left: (i * 37) % 100 + '%', background: col[i % 5], animationDelay: (i % 12) * 0.07 + 's', animationDuration: 1.8 + (i % 7) * 0.2 + 's', '--x': ((i * 53) % 80) - 40 + 'px', '--r': (i * 97) % 720 + 'deg' }} />)}</div>;
+}

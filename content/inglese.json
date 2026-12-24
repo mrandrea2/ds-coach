@@ -1,0 +1,686 @@
+{
+ "testi": [
+  {
+   "id": "EN1",
+   "area": "D",
+   "title": "Designing spaces that teach",
+   "text": "For most of the twentieth century, the typical classroom looked the same almost everywhere: rows of desks facing a teacher and a board. The layout was not neutral. It assumed that knowledge travels in one direction and that learning is mostly a matter of listening. In recent years, however, many European schools have begun to question that assumption and to treat physical space as part of the curriculum.\n\nFlexible classrooms usually include movable furniture, areas for group work, quiet corners and easy access to digital tools. Research suggests that such settings can increase student engagement, but it also warns against naive expectations. When teachers simply move into a redesigned room without changing the way they plan lessons, very little happens: within a few months the desks tend to go back into rows. What makes the difference is not the furniture itself but the pedagogical intention behind it.\n\nFor school leaders this has practical consequences. Investment in equipment should come after, not before, a shared discussion about teaching. Teachers need time to observe one another, to try out new routines and to admit when something has not worked. Schools that have succeeded often started with one or two pilot classrooms, collected feedback from students, and only then extended the project.\n\nMaintenance is a less glamorous but equally important issue. Broken devices and missing chargers can undermine enthusiasm faster than any theoretical objection. A clear plan for technical support, therefore, is not an administrative detail but a condition for innovation to last.",
+   "qs": [
+    {
+     "q": "According to the text, the traditional classroom layout",
+     "o": [
+      "reflected a specific idea of how learning takes place",
+      "was chosen because it was the cheapest solution",
+      "was introduced by European schools in recent years",
+      "had no influence on teaching"
+     ],
+     "c": 0,
+     "e": "«The layout was not neutral»: presupponeva una trasmissione a senso unico."
+    },
+    {
+     "q": "What often happens when teachers move into a redesigned room without changing their planning?",
+     "o": [
+      "The room gradually returns to its old arrangement",
+      "Students' results improve anyway",
+      "The furniture is damaged within a few months",
+      "Teachers ask for more digital tools"
+     ],
+     "c": 0,
+     "e": "«The desks tend to go back into rows.»"
+    },
+    {
+     "q": "The word \"naive\" in the second paragraph is closest in meaning to",
+     "o": [
+      "overly simple and optimistic",
+      "carefully tested",
+      "negative",
+      "unusual"
+     ],
+     "c": 0,
+     "e": "Aspettative ingenue: troppo ottimistiche."
+    },
+    {
+     "q": "What does the writer recommend to school leaders?",
+     "o": [
+      "Discussing teaching before spending money on equipment",
+      "Renovating all classrooms at the same time",
+      "Leaving technical matters to external companies",
+      "Avoiding pilot projects"
+     ],
+     "c": 0,
+     "e": "L'investimento viene «after, not before» il confronto sulla didattica."
+    },
+    {
+     "q": "Why does the writer mention broken devices and missing chargers?",
+     "o": [
+      "To show that poor maintenance can damage innovation",
+      "To argue that technology is useless in schools",
+      "To criticise students' behaviour",
+      "To suggest going back to traditional lessons"
+     ],
+     "c": 0,
+     "e": "La manutenzione è condizione perché l'innovazione duri."
+    }
+   ],
+   "conv": [
+    "How would you involve teachers who are sceptical about flexible classrooms?",
+    "Which space in your school would you redesign first, and why?"
+   ]
+  },
+  {
+   "id": "EN2",
+   "area": "I",
+   "title": "When should children be separated?",
+   "text": "At what age should students be divided into different school pathways? Few questions divide European education systems so clearly. In Germany and Austria, children are generally directed towards different types of school at around the age of ten. In the Nordic countries, by contrast, pupils follow a common programme until the age of fifteen or sixteen.\n\nSupporters of early selection argue that homogeneous groups allow teachers to work at an appropriate pace and that vocational routes, when they are well designed, lead to respected occupations. They often point to the low youth unemployment rates of countries with a strong apprenticeship tradition.\n\nCritics reply that a ten-year-old's results reveal more about the family's background than about the child's potential. International surveys have repeatedly found that systems which separate students early tend to show a stronger link between parents' education and pupils' performance. Moreover, the decision, although formally reversible, is seldom changed in practice.\n\nNeither side can claim a complete victory. Late selection does not automatically guarantee equity: if schools in rich and poor neighbourhoods offer very different opportunities, segregation simply takes another form. Similarly, some countries with early tracking have reduced its negative effects by making it easier to move from one pathway to another and by strengthening support in the lower tracks.\n\nPerhaps the most useful lesson of comparison is that structures matter less than what happens inside them. Early support for those who fall behind, well-prepared teachers and careful guidance appear in every successful system, whatever its organisation chart looks like.",
+   "qs": [
+    {
+     "q": "What characterises the Nordic countries, according to the text?",
+     "o": [
+      "Pupils stay in the same programme until about fifteen or sixteen",
+      "Pupils choose a vocational route at ten",
+      "Schools select students by means of an entrance test",
+      "Families pay for upper secondary education"
+     ],
+     "c": 0,
+     "e": "«Follow a common programme until the age of fifteen or sixteen.»"
+    },
+    {
+     "q": "Supporters of early selection mention",
+     "o": [
+      "low youth unemployment in some countries",
+      "the reduction of social inequality",
+      "the lower cost of comprehensive schools",
+      "the opinion of ten-year-old children"
+     ],
+     "c": 0,
+     "e": "Citano i Paesi con forte tradizione di apprendistato."
+    },
+    {
+     "q": "According to critics, results at the age of ten",
+     "o": [
+      "depend largely on family background",
+      "are a reliable indicator of future success",
+      "are usually ignored by schools",
+      "improve in homogeneous groups"
+     ],
+     "c": 0,
+     "e": "«Reveal more about the family's background than about the child's potential.»"
+    },
+    {
+     "q": "The expression \"is seldom changed in practice\" means that the decision",
+     "o": [
+      "is rarely modified",
+      "is often discussed",
+      "can never be modified by law",
+      "is changed every year"
+     ],
+     "c": 0,
+     "e": "Seldom = raramente."
+    },
+    {
+     "q": "What is the writer's conclusion?",
+     "o": [
+      "The quality of support and teaching counts more than the type of structure",
+      "Early selection should be adopted everywhere",
+      "Late selection always guarantees equity",
+      "International comparison is useless"
+     ],
+     "c": 0,
+     "e": "«Structures matter less than what happens inside them.»"
+    }
+   ],
+   "conv": [
+    "What can Italy learn from the German dual system?",
+    "How would you improve guidance for thirteen-year-old students?"
+   ]
+  },
+  {
+   "id": "EN3",
+   "area": "D",
+   "title": "Inclusion beyond the support teacher",
+   "text": "Italy closed its special classes in the late 1970s, long before inclusion became an international goal. Visitors from abroad are often impressed to find students with severe disabilities in ordinary classrooms. Yet being in the same room is not the same as learning together, and the Italian experience shows both the strength of a principle and the difficulty of putting it into practice.\n\nOne recurrent problem is delegation. When a support teacher is appointed, colleagues may assume, often in good faith, that the student is now that person's responsibility. The law says the opposite: the support teacher is assigned to the class, not to the individual, and all teachers share the individualised plan. In schools where this principle is taken seriously, lessons are designed from the beginning with different learners in mind, instead of being adapted at the last minute.\n\nThis approach, known as Universal Design for Learning, starts from a simple observation: what is essential for some students is useful for all. Subtitles were created for deaf viewers, but millions of people use them every day. In the same way, a clear structure, several ways of presenting content and more than one way of showing what has been learnt benefit the whole class.\n\nHead teachers play a decisive role. They cannot check every lesson, but they can protect the time teachers need to plan together, assign experienced staff to the most complex classes and make sure that families are listened to. Inclusion, in other words, is less a matter of individual generosity than of organisation.",
+   "qs": [
+    {
+     "q": "What do foreign visitors find impressive?",
+     "o": [
+      "The presence of students with severe disabilities in ordinary classes",
+      "The number of special schools",
+      "The training of head teachers",
+      "The use of subtitles in lessons"
+     ],
+     "c": 0,
+     "e": "«Students with severe disabilities in ordinary classrooms.»"
+    },
+    {
+     "q": "According to Italian law, the support teacher",
+     "o": [
+      "is assigned to the whole class",
+      "is responsible only for the student with a disability",
+      "replaces the class teacher",
+      "writes the individualised plan alone"
+     ],
+     "c": 0,
+     "e": "«Assigned to the class, not to the individual.»"
+    },
+    {
+     "q": "Why does the writer mention subtitles?",
+     "o": [
+      "To show that solutions for a few people can help everybody",
+      "To suggest using films in class",
+      "To criticise the use of technology",
+      "To describe the needs of deaf students"
+     ],
+     "c": 0,
+     "e": "Esempio di progettazione universale."
+    },
+    {
+     "q": "Which of these actions is NOT mentioned as a task of head teachers?",
+     "o": [
+      "Observing every single lesson",
+      "Protecting time for joint planning",
+      "Assigning experienced staff to complex classes",
+      "Making sure families are heard"
+     ],
+     "c": 0,
+     "e": "«They cannot check every lesson.»"
+    },
+    {
+     "q": "The main idea of the last paragraph is that inclusion",
+     "o": [
+      "depends on how the school is organised",
+      "depends on the kindness of individual teachers",
+      "should be left to specialists",
+      "is mainly a financial problem"
+     ],
+     "c": 0,
+     "e": "«Less a matter of individual generosity than of organisation.»"
+    }
+   ],
+   "conv": [
+    "How would you prevent the delegation of inclusion to the support teacher alone?",
+    "Describe a meeting with a family that disagrees with the individualised plan."
+   ]
+  },
+  {
+   "id": "EN4",
+   "area": "I",
+   "title": "Trust or control? Two ways of evaluating schools",
+   "text": "In England, a school may receive an inspection report that parents read online the same evening. In Finland, there has been no national inspectorate visiting individual schools since the early 1990s. Both systems claim to promote quality; they simply rely on different mechanisms.\n\nThe first model is based on accountability. Inspectors observe lessons, examine data and publish their judgements. The assumption is that public information encourages schools to improve and allows families to choose. Head teachers often acknowledge that inspections have brought serious problems to light. Many of them, however, also describe the side effects: anxiety among staff, time spent preparing documents and a temptation to concentrate on what is measured.\n\nThe second model is based on trust. Finnish teachers hold a master's degree, enjoy considerable autonomy and are expected to evaluate their own work. National tests are taken by samples of pupils and the results are not used to rank schools. Critics point out that recent declines in international surveys show that trust alone is not enough, and that weaknesses may go unnoticed for years.\n\nMost European countries lie somewhere between these two poles. They combine self-evaluation, in which the school analyses its own strengths and weaknesses, with some form of external evaluation. The combination works best when the two processes speak the same language and when the external team behaves as a \"critical friend\" rather than as a judge.\n\nWhat seems clear is that evaluation improves schools only if someone uses it. A report that ends up in a drawer, however accurate, changes nothing.",
+   "qs": [
+    {
+     "q": "What do the English and Finnish systems have in common, according to the text?",
+     "o": [
+      "They both aim to promote quality",
+      "They both publish inspection reports",
+      "They both use national tests for all pupils",
+      "They both rank schools"
+     ],
+     "c": 0,
+     "e": "«Both systems claim to promote quality.»"
+    },
+    {
+     "q": "Which side effect of inspections is mentioned?",
+     "o": [
+      "Staff may focus only on what is measured",
+      "Families stop choosing schools",
+      "Teachers lose their autonomy by law",
+      "Schools refuse to publish data"
+     ],
+     "c": 0,
+     "e": "«A temptation to concentrate on what is measured.»"
+    },
+    {
+     "q": "In Finland, national tests",
+     "o": [
+      "are given to samples of pupils",
+      "are taken by every pupil each year",
+      "are used to compare schools publicly",
+      "were abolished in the 1990s"
+     ],
+     "c": 0,
+     "e": "«Taken by samples of pupils.»"
+    },
+    {
+     "q": "A \"critical friend\" is someone who",
+     "o": [
+      "gives honest feedback in order to help",
+      "criticises without offering solutions",
+      "avoids mentioning weaknesses",
+      "works for the inspectorate only"
+     ],
+     "c": 0,
+     "e": "In opposizione a «judge»."
+    },
+    {
+     "q": "The last paragraph suggests that",
+     "o": [
+      "the effect of evaluation depends on how it is used",
+      "reports should be kept confidential",
+      "accurate reports always lead to change",
+      "evaluation is a waste of time"
+     ],
+     "c": 0,
+     "e": "«Evaluation improves schools only if someone uses it.»"
+    }
+   ],
+   "conv": [
+    "Is the Italian system closer to trust or to control? Explain why.",
+    "How would you present the results of the self-evaluation report to parents?"
+   ]
+  },
+  {
+   "id": "EN5",
+   "area": "D",
+   "title": "Artificial intelligence in the staff room",
+   "text": "When a new technology reaches schools, the first reaction is usually to ask whether pupils will use it to cheat. With generative artificial intelligence the question is legitimate, but it risks hiding more interesting ones. Who decides which tools are acceptable? What happens to the data that students type into them? And how should assessment change if a well-written essay no longer proves that someone can write?\n\nSeveral European governments have published guidelines. Although the details differ, some principles recur. Human beings must remain responsible for decisions that affect students, especially when marks or placements are involved. Personal data should not be entered into systems that the school has not evaluated. Finally, both teachers and pupils need a basic understanding of how these tools work, including the fact that they can produce convincing but false information.\n\nSome schools have responded with a total ban. It is an understandable choice, yet it is difficult to enforce and it leaves young people alone with tools they will use anyway. Others have preferred to write a short, clear policy together with teachers, families and students, stating when the use of artificial intelligence is encouraged, when it must be declared and when it is not allowed.\n\nThe most promising experiences concern teachers' work rather than pupils' homework. Preparing differentiated exercises, simplifying a text or drafting a letter takes less time with the help of a digital assistant. The time saved, however, has value only if it is given back to what no software can do: listening, encouraging and building relationships.",
+   "qs": [
+    {
+     "q": "What does the writer think about the question of cheating?",
+     "o": [
+      "It is reasonable but may distract from other issues",
+      "It is the only relevant question",
+      "It has already been solved",
+      "It concerns only primary schools"
+     ],
+     "c": 0,
+     "e": "«Legitimate, but it risks hiding more interesting ones.»"
+    },
+    {
+     "q": "Which principle is common to several national guidelines?",
+     "o": [
+      "People must be responsible for decisions about students",
+      "Marks should be given by software",
+      "Personal data can be entered freely",
+      "Only pupils need training"
+     ],
+     "c": 0,
+     "e": "«Human beings must remain responsible.»"
+    },
+    {
+     "q": "According to the text, a total ban",
+     "o": [
+      "is hard to apply",
+      "is the most effective solution",
+      "has been adopted by every European government",
+      "helps young people use the tools well"
+     ],
+     "c": 0,
+     "e": "«Difficult to enforce.»"
+    },
+    {
+     "q": "The word \"drafting\" in the last paragraph means",
+     "o": [
+      "writing a first version of",
+      "sending",
+      "correcting",
+      "translating"
+     ],
+     "c": 0,
+     "e": "Draft = bozza."
+    },
+    {
+     "q": "When does the time saved by technology have value, in the writer's opinion?",
+     "o": [
+      "When it is used for human relationships",
+      "When it reduces the number of teachers",
+      "When it is used for more paperwork",
+      "When pupils do their homework alone"
+     ],
+     "c": 0,
+     "e": "«Listening, encouraging and building relationships.»"
+    }
+   ],
+   "conv": [
+    "What would you include in your school's policy on artificial intelligence?",
+    "How should assessment change now that students can use AI at home?"
+   ]
+  },
+  {
+   "id": "EN6",
+   "area": "I",
+   "title": "A European space for learning",
+   "text": "Education is one of the areas in which the European Union has limited powers. The treaties state that member states are responsible for the content of teaching and for the organisation of their school systems. The Union can support, coordinate and supplement national action, but it cannot harmonise laws. It would be wrong, however, to conclude that Brussels has no influence.\n\nThe main instrument is cooperation. Governments agree on common objectives, compare results and learn from one another. Targets such as reducing early school leaving to below nine per cent by 2030 are not legally binding, yet no minister likes to appear at the bottom of a table. This gentle pressure, sometimes called \"soft law\", has gradually brought priorities closer together.\n\nMoney helps too. The Erasmus+ programme, which began in 1987 as a scheme for university students, now finances exchanges for pupils, teachers, apprentices and adult learners. For many schools in small towns a mobility project is the first real contact with another education system. Participants often report that the most valuable result is not the language but a new way of looking at their own school.\n\nRecognition is the third pillar. Thanks to the European Qualifications Framework, a qualification obtained in one country can be understood in another, because it is described in terms of what a person knows and is able to do. Eight levels, from basic skills to doctorates, make different certificates comparable.\n\nThe process is slow and rarely makes the headlines. Its effects, however, can be seen in the everyday vocabulary of schools, where words such as \"key competences\" have become familiar to every teacher.",
+   "qs": [
+    {
+     "q": "What can the European Union do in the field of education?",
+     "o": [
+      "Support and complement the action of member states",
+      "Decide the content of national curricula",
+      "Harmonise national laws",
+      "Appoint head teachers"
+     ],
+     "c": 0,
+     "e": "Artt. 165-166 TFUE: sostegno, coordinamento, completamento."
+    },
+    {
+     "q": "Why is the pressure described as \"gentle\"?",
+     "o": [
+      "Because targets are not legally binding",
+      "Because ministers ignore the targets",
+      "Because only small countries are involved",
+      "Because there are financial penalties"
+     ],
+     "c": 0,
+     "e": "«Not legally binding»: soft law."
+    },
+    {
+     "q": "What do participants in mobility projects often consider the most valuable result?",
+     "o": [
+      "A different perspective on their own school",
+      "Better language certificates",
+      "Additional funding",
+      "A new job abroad"
+     ],
+     "c": 0,
+     "e": "«A new way of looking at their own school.»"
+    },
+    {
+     "q": "Qualifications can be compared thanks to the European framework because they are described in terms of",
+     "o": [
+      "knowledge and abilities",
+      "years of study",
+      "type of institution",
+      "final marks"
+     ],
+     "c": 0,
+     "e": "«What a person knows and is able to do.»"
+    },
+    {
+     "q": "The tone of the last paragraph suggests that the writer sees the process as",
+     "o": [
+      "slow but significant",
+      "a complete failure",
+      "too fast",
+      "purely symbolic"
+     ],
+     "c": 0,
+     "e": "Lento, ma con effetti visibili nella scuola quotidiana."
+    }
+   ],
+   "conv": [
+    "How would you persuade reluctant teachers to join an Erasmus+ project?",
+    "Which European benchmark is the hardest for Italy to reach, and why?"
+   ]
+  },
+  {
+   "id": "EN7",
+   "area": "D",
+   "title": "Leaving school too soon",
+   "text": "Nobody drops out of school on a single day. By the time a student stops attending, there have usually been months, or even years, of small signals: frequent absences on Mondays, unfinished tasks, a gradual withdrawal from classmates. Research on early school leaving agrees that the phenomenon is a process rather than an event, and that this is good news, because processes can be interrupted.\n\nThe most effective schools have learnt to read those signals early. In some Dutch cities, unjustified absences are reported in real time and a member of staff contacts the family within twenty-four hours. The aim is not to punish but to understand. A phone call often reveals practical obstacles, such as a part-time job or a younger brother to look after, that no one had mentioned.\n\nPrevention, however, does not end with monitoring. Students stay when they feel competent and when at least one adult knows them well. Mentoring schemes, afternoon activities and flexible programmes that combine study and work experience have proved useful, especially when they are offered to everyone and do not label a few young people as \"at risk\".\n\nCoordination is the weak point. Schools, social services, sports clubs and training centres frequently deal with the same teenager without exchanging information. Where a local network exists, with clear responsibilities and regular meetings, interventions are faster and less repetitive.\n\nThe cost of all this is modest if compared with the price of doing nothing. An adult without a qualification is more likely to be unemployed, to have health problems and to depend on public support.",
+   "qs": [
+    {
+     "q": "Why does the writer say that it is \"good news\" that dropping out is a process?",
+     "o": [
+      "Because it is possible to intervene before it is complete",
+      "Because it takes place on a single day",
+      "Because it affects few students",
+      "Because it solves itself with time"
+     ],
+     "c": 0,
+     "e": "«Processes can be interrupted.»"
+    },
+    {
+     "q": "What is the purpose of the phone call to families in some Dutch cities?",
+     "o": [
+      "To find out the reasons for the absence",
+      "To announce a punishment",
+      "To collect a fine",
+      "To suggest a change of school"
+     ],
+     "c": 0,
+     "e": "«Not to punish but to understand.»"
+    },
+    {
+     "q": "According to the text, support programmes work better when",
+     "o": [
+      "they are open to all students",
+      "they are reserved for students at risk",
+      "they take place only in the morning",
+      "they replace school completely"
+     ],
+     "c": 0,
+     "e": "Così non etichettano nessuno."
+    },
+    {
+     "q": "What is described as the weak point?",
+     "o": [
+      "Poor cooperation between different services",
+      "The lack of sports clubs",
+      "The number of teachers",
+      "The cost of phone calls"
+     ],
+     "c": 0,
+     "e": "«Coordination is the weak point.»"
+    },
+    {
+     "q": "The last paragraph argues that prevention",
+     "o": [
+      "costs less than the consequences of dropping out",
+      "is too expensive for most schools",
+      "should be paid for by families",
+      "has no economic effects"
+     ],
+     "c": 0,
+     "e": "«Modest if compared with the price of doing nothing.»"
+    }
+   ],
+   "conv": [
+    "Which early warning system would you introduce in your school?",
+    "How can sport help prevent early school leaving?"
+   ]
+  },
+  {
+   "id": "EN8",
+   "area": "I",
+   "title": "Becoming a head teacher in Europe",
+   "text": "In some countries a head teacher is a senior teacher with extra duties; in others, a public manager who may not have taught for years. The differences begin with selection. In France candidates take a national competitive examination and then receive training. In England governing bodies advertise the post and interview applicants, as a private company would do. In Spain, traditionally, heads are chosen from among the teachers for a limited period, after which they may return to the classroom.\n\nResponsibilities vary as well. Where schools can hire staff and manage their own budget, as in the Netherlands or England, the head has a wide margin for action but also greater exposure to criticism. In centralised systems the role is more administrative, and leaders often complain that they are held responsible for results without having the necessary tools.\n\nDespite this variety, studies carried out in many countries reach similar conclusions about what effective leaders do. They set a clear direction, invest in the professional growth of teachers and create an orderly environment in which people are willing to cooperate. Their influence on pupils is mostly indirect: it passes through the quality of teaching and the climate of the school.\n\nA growing concern is the shortage of candidates. Long hours, bureaucracy and conflict discourage many capable teachers from applying. Several governments have reacted by sharing leadership among a team, reducing paperwork or offering a mentor to those in their first year. Preparing future leaders before they take up the post, rather than after, is increasingly regarded as the wisest investment.",
+   "qs": [
+    {
+     "q": "How are head teachers selected in England, according to the text?",
+     "o": [
+      "Governing bodies advertise the post and interview candidates",
+      "Through a national competitive examination",
+      "They are elected by the students",
+      "They are appointed by the Ministry"
+     ],
+     "c": 0,
+     "e": "«Governing bodies advertise the post and interview applicants.»"
+    },
+    {
+     "q": "What do leaders in centralised systems often complain about?",
+     "o": [
+      "Being accountable without adequate means",
+      "Having too much freedom",
+      "Managing their own budget",
+      "Being interviewed too often"
+     ],
+     "c": 0,
+     "e": "«Held responsible for results without having the necessary tools.»"
+    },
+    {
+     "q": "The influence of head teachers on pupils is described as",
+     "o": [
+      "mainly indirect",
+      "immediate and direct",
+      "irrelevant",
+      "limited to discipline"
+     ],
+     "c": 0,
+     "e": "Passa per la qualità dell'insegnamento e il clima."
+    },
+    {
+     "q": "The word \"shortage\" in the last paragraph means",
+     "o": [
+      "insufficient number",
+      "short duration",
+      "selection",
+      "excess"
+     ],
+     "c": 0,
+     "e": "Shortage = carenza."
+    },
+    {
+     "q": "Which measure has NOT been mentioned as a response to the problem?",
+     "o": [
+      "Paying higher salaries",
+      "Sharing leadership among a team",
+      "Reducing paperwork",
+      "Providing a mentor for new heads"
+     ],
+     "c": 0,
+     "e": "Lo stipendio non è citato nel testo."
+    }
+   ],
+   "conv": [
+    "Why do you want to become a head teacher?",
+    "What would you do in your first hundred days as a head teacher?"
+   ]
+  }
+ ],
+ "glossario": [
+  {
+   "en": "head teacher / principal",
+   "it": "dirigente scolastico"
+  },
+  {
+   "en": "early school leaving",
+   "it": "abbandono scolastico precoce"
+  },
+  {
+   "en": "lower / upper secondary school",
+   "it": "scuola secondaria di primo / secondo grado"
+  },
+  {
+   "en": "vocational education and training (VET)",
+   "it": "istruzione e formazione professionale"
+  },
+  {
+   "en": "support teacher",
+   "it": "docente di sostegno"
+  },
+  {
+   "en": "individualised education plan (IEP)",
+   "it": "piano educativo individualizzato (PEI)"
+  },
+  {
+   "en": "self-evaluation report",
+   "it": "rapporto di autovalutazione (RAV)"
+  },
+  {
+   "en": "accountability",
+   "it": "rendicontazione, responsabilità dei risultati"
+  },
+  {
+   "en": "to be held accountable for",
+   "it": "essere chiamato a rispondere di"
+  },
+  {
+   "en": "head teacher's deputy",
+   "it": "collaboratore del dirigente"
+  },
+  {
+   "en": "school board / governing body",
+   "it": "Consiglio di istituto / organo di governo"
+  },
+  {
+   "en": "teaching staff meeting",
+   "it": "collegio dei docenti"
+  },
+  {
+   "en": "three-year educational plan",
+   "it": "piano triennale dell'offerta formativa (PTOF)"
+  },
+  {
+   "en": "in-service training",
+   "it": "formazione in servizio"
+  },
+  {
+   "en": "probation period",
+   "it": "periodo di prova"
+  },
+  {
+   "en": "assessment vs evaluation",
+   "it": "valutazione degli apprendimenti / del sistema"
+  },
+  {
+   "en": "tracking / streaming",
+   "it": "canalizzazione in percorsi differenziati"
+  },
+  {
+   "en": "compulsory education",
+   "it": "istruzione obbligatoria"
+  },
+  {
+   "en": "learning environment",
+   "it": "ambiente di apprendimento"
+  },
+  {
+   "en": "guidance / career counselling",
+   "it": "orientamento"
+  },
+  {
+   "en": "whole-school approach",
+   "it": "approccio che coinvolge tutta la scuola"
+  },
+  {
+   "en": "stakeholders",
+   "it": "portatori di interesse"
+  },
+  {
+   "en": "to foster / to enhance",
+   "it": "favorire / potenziare"
+  },
+  {
+   "en": "to undermine",
+   "it": "indebolire, minare"
+  },
+  {
+   "en": "to overcome",
+   "it": "superare"
+  },
+  {
+   "en": "however / nevertheless",
+   "it": "tuttavia / ciononostante"
+  },
+  {
+   "en": "whereas / by contrast",
+   "it": "mentre / al contrario"
+  },
+  {
+   "en": "seldom / hardly ever",
+   "it": "raramente / quasi mai"
+  },
+  {
+   "en": "funding / budget",
+   "it": "finanziamenti / bilancio"
+  },
+  {
+   "en": "bullying and cyberbullying prevention",
+   "it": "prevenzione di bullismo e cyberbullismo"
+  },
+  {
+   "en": "dropout rate",
+   "it": "tasso di abbandono"
+  },
+  {
+   "en": "learning outcomes",
+   "it": "risultati di apprendimento"
+  },
+  {
+   "en": "school climate",
+   "it": "clima scolastico"
+  },
+  {
+   "en": "apprenticeship",
+   "it": "apprendistato"
+  },
+  {
+   "en": "to implement a policy",
+   "it": "attuare una linea di intervento"
+  },
+  {
+   "en": "whistleblowing",
+   "it": "segnalazione di illeciti"
+  }
+ ]
+}

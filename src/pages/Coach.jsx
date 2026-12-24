@@ -27,7 +27,7 @@ export default function Coach({ query }) {
   const progress = () => {
     const st = areaStats(content, s); const p = lessonPace(content, s);
     const lines = Object.entries(content.areas).map(([a, n]) => `${n}: quiz visti ${st[a].seen}/${st[a].total}, corretti ${st[a].n ? pct(st[a].ok, st[a].n) : '–'}%`);
-    const sc = s.scritto.slice(-3).map(x => `scritto ${x.date}: ${x.score ?? '?'}/20`);
+    const sc = s.scritto.slice(-3).map(x => `scritto ${x.date}: ${x.score ?? '?'}/${x.max || 20}`);
     const or = s.orale.slice(-3).map(x => `orale ${x.date}: ${x.score ?? '?'}/10`);
     return [`Lezioni studiate ${p.read}/${p.total}; giorni alla data obiettivo ${p.daysToExam}`, ...lines, ...sc, ...or].join('\n');
   };

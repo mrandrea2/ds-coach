@@ -22,7 +22,9 @@ function load() {
   } catch {}
   let mappe = {};
   try { mappe = JSON.parse(fs.readFileSync(path.join(dir, 'mappe.json'), 'utf8')); } catch {}
-  cache = { ...content, aggiornamenti: agg, ext, mappe };
+  const leggi = f => { try { return JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')); } catch { return null; } };
+  cache = { ...content, aggiornamenti: agg, ext, mappe, inglese: leggi('inglese.json'), palestra: leggi('palestra.json'), prove: leggi('prove.json') };
+  delete cache.flash; // microlezioni del vecchio formato, non usate dall'app
   return cache;
 }
 

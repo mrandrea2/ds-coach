@@ -16,7 +16,7 @@ export function renderMd(src = '') {
     let kind = 'std';
     if (/schema di ripasso/i.test(h)) kind = 'schema';
     else if (/domande d.esame/i.test(h)) kind = 'domande';
-    else n++;
+    else { n++; ch = ch.replace(/^### \d+\.\s+/m, '### '); }
     return `<section class="msec ${kind}" data-n="${kind === 'std' ? n : ''}">${marked.parse(ch)}</section>`;
   }).join('');
   return DOMPurify.sanitize(html, { ADD_ATTR: ['data-n'] });

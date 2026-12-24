@@ -46,7 +46,8 @@ export default function Novita() {
   return (
     <div>
       <h1>Novità normative</h1>
-      <p className="muted">Due canali. <b>Automatico</b>: ogni lunedì una routine su GitHub cerca le novità sulle fonti ufficiali e aggiorna l'app per tutti i tuoi dispositivi. <b>Su richiesta</b>: il pulsante qui sotto fa la stessa ricerca adesso (resta salvata su questo dispositivo). Ogni novità diventa anche una flashcard nel ripasso.</p>
+      <p className="lead">Quello che è cambiato e che può cambiare una risposta d'esame. Le novità importanti diventano anche flashcard nel ripasso.</p>
+      <p className="small muted">La ricerca automatica parte ogni lunedì e usa il credito API, come il pulsante qui sotto: se il credito è finito, si ferma.{agg.updated && (Date.now() - new Date(agg.updated)) / 864e5 > 10 ? ' È ferma da più di dieci giorni.' : ''}</p>
       <div className="card row">
         <button className="btn primary" disabled={busy} onClick={check}>Controlla ora</button>
         <span className="small muted">Ultimo aggiornamento automatico: {agg.updated ? itDate(agg.updated.slice(0, 10)) : 'mai (attiva la GitHub Action)'}</span>
